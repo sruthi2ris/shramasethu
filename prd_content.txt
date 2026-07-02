@@ -1,0 +1,1667 @@
+PRD: Daily Wage & Labour Workforce Platform
+Working title — confirm.
+0. Document Purpose
+This PRD is for the product team, engineering, UX, and downstream workflow owners (architecture, epics, QA). It defines the Daily Wage & Labour Workforce Platform — a mobile-first, offline-capable operating system for India's daily-wage and contract labour economy, inspired by proven practices from Japan, China, Germany, the USA, and the UK, adapted to India's regulatory and infrastructure reality.
+The document is structured with features grouped and FRs globally numbered for stable cross-referencing. Assumptions are tagged inline and indexed in §13. This PRD builds on the product brief at `resources/_bmad-output/brief/brief.md` and the competitive analysis and market sizing completed alongside it.
+1. Vision
+India's daily-wage and contract labour workforce — 150M+ workers across construction, manufacturing, logistics, agriculture, hospitality, facilities management, and gig platforms — operates without a unified digital infrastructure. Workers are anonymous line items on contractor registers. Compliance is paper-based or outsourced to third-party payroll vendors. Wage theft, misclassification, and statutory non-compliance are endemic: 39% of construction casual workers do not receive minimum wage; 58% of regular employees have no written contract.
+The platform changes this. It is a workforce compliance orchestration platform for construction and manufacturing enterprises — enabling contractor governance, worker traceability, and assisted statutory compliance. Every worker gets a digital ID card with an embedded ₹2,000 accident benefit. Every wage payment is compliant with EPFO, ESIC, TDS, professional tax, and cess. Every employer gets real-time compliance visibility and a portable Compliance Graph that connects workers, contractors, records, and reputations across sites.
+Inspired by proven practices from Japan (digital wage infrastructure, Shunto wage revision), China (real-name registration, wage special accounts, blockchain wage monitoring), Germany (temporary employment regulation, SOKA-BAU social funds, electronic time recording), the USA (ABC classification test, Davis-Bacon certified payroll, wage theft prevention), and the UK (three-tier employment status, Construction Industry Scheme, GLAA licensing) — and adapted to India's regulatory complexity — the platform leapfrogs a generation of paper-based compliance and fragmented point solutions.
+In 2-3 years, the platform's Compliance Graph connects principal employers, contractors, workers, compliance records, skill records, welfare records, grievances, and safety incidents into a portable, verifiable network. Worker compliance passports and contractor trust scores create reputational accountability across the ecosystem. Earned-wage access and transaction history unlock credit scoring. Verified work histories travel with workers across employers. Predictive analytics forecast labour demand and flag attrition risk. For the first time, the daily-wage worker is visible, bankable, and empowered.
+2. Target User
+2.1 Personas
+#### P1 — Principal Employer (Factory / Construction Firm / Logistics Operator)
+Oversees a workforce of 100-10,000+ contract and daily-wage workers across multiple sites. Needs end-to-end compliance (EPFO, ESIC, TDS, professional tax, labour welfare cess) without hiring a team of compliance clerks. Currently relies on contractors who under-report wages, skip statutory remittances, and provide no worker-level visibility. Needs real-time dashboards on attendance, wage spend, compliance status, and contractor performance.
+#### P2 — Labour Contractor (Third-Party Workforce Supplier)
+Supplies 50-5,000 daily-wage workers to principal employers. Manages attendance, wages, and statutory compliance manually or via spreadsheets. Faces margin pressure — compliance errors and wage leakage directly impact profitability. Needs a simple, affordable tool that automates attendance-to-payroll, generates compliance registers, and keeps principal employers satisfied with transparency. Low digital literacy — needs icon-driven, voice-enabled interface.
+#### P3 — Daily-Wage / Contract Worker
+Works across multiple sites and contractors in a month. Has a basic smartphone (Android Go / entry-level), limited literacy, and no bank account in some cases. Needs a portable digital identity that works across employers, real-time wage transparency, access to earned wages between pay cycles, and a safety net (accident cover, health checkups). Currently invisible to the formal financial system — no credit score, no employment history.
+#### P4 — Labour Inspector / Government Regulator
+Enforces compliance under the Contract Labour (R&A) Act, Code on Wages, EPF Act, ESI Act, BOCW Act, and state-specific labour laws. Currently conducts physical inspections of paper registers. Needs remote inspection capability, real-time compliance data per site, automated flagging of violations, and verification that statutory remittances are being made. Under-resourced — 1 inspector per ~5,000 establishments.
+#### P5 — Union Representative
+Manages membership, subscription collection, and CBA enforcement for daily-wage workers across multiple employer sites. Currently operates offline with manual membership rolls and cash collection. Needs digital membership management, auto-deduction and remittance of union subscriptions, CBA compliance tracking, and a grievance escalation channel that feeds into the platform's dispute resolution system.
+#### P6 — Regulatory / Government Body (EPFO, ESIC, Labour Welfare Boards)
+Receives statutory filings from employers (ECR, ESIC returns, professional tax, cess). Needs to verify that filings match actual wages paid. Currently suffers from widespread under-reporting — employers report lower wage bills to reduce statutory liability. Needs a trusted data source that separates actual attendance and wage data from manipulated filings.
+2.2 Jobs To Be Done
+P1 (Principal Employer): "Ensure every worker on my site is compliantly employed, paid correctly, and fully covered — without adding headcount."
+P2 (Contractor): "Get my workers' wages calculated and paid correctly, and all registers inspection-ready, in half the time it takes me today."
+P3 (Worker): "Have a work ID that proves who I am, shows my earnings, and helps me access emergency money when I need it."
+P4 (Inspector): "Verify compliance at any site remotely, with data I can trust, without sifting through paper registers."
+P5 (Union Rep): "Know exactly who my members are, collect subscriptions transparently, and enforce our collective agreement automatically."
+P6 (Regulator): "Get accurate, verifiable wage data that I can reconcile against statutory filings — without relying on employer self-reporting."
+2.3 Key User Journeys
+UJ-1. Principal Employer sets up a new site.
+P1 logs in via web dashboard. Creates a new site (name, address, geofence boundary, client/project). Assigns one or more contractors to the site. Sets site-level wage rules (minimum wage, overtime rate, applicable statutory deductions per state). System auto-configures compliance template based on site state and industry. P1 invites contractors via SMS/WhatsApp. Journey ends when first contractor accepts and begins onboarding workers.
+UJ-2. Contractor onboards workers for a site.
+P2 opens mobile app. Taps "Add Workers". Can add individually (Aadhaar scan + photo) or in bulk (CSV/excel or previous project import). Each worker gets a face capture + Aadhaar verification. System checks worker against blacklist and existing profiles. Worker receives SMS with their platform ID and QR-based digital ID card. Journey ends when worker count matches site requirement.
+UJ-3. Worker checks in at site.
+P3 arrives at site. Opens the app (or checks in via QR scanning at gate, or face scan at a shared phone, or toll-free IVR call if no smartphone). Geofence validates they are at the correct location. System logs check-in time. At end of shift, P3 checks out — duration auto-calculated against assigned shift. System shows estimated wages for the day. Journey ends with worker seeing their cumulative earnings dashboard.
+UJ-4. Worker requests wage advance.
+P3 has an emergency expense before pay cycle. Opens app, taps "Advance". System checks eligibility (minimum tenure, advance limit based on earned but unpaid wages, existing advance balance). P3 enters amount and reason. Auto-approved if within limits; escaltes to P2 otherwise. Amount disbursed via UPI within minutes. Deduction schedule shown in app. Journey ends with money in P3's account and updated repayment schedule.
+UJ-5. Labour Inspector performs remote inspection.
+P4 receives a site assignment. Opens platform inspector portal. Can see: current worker count, attendance today, wage register, PF/ESI/TDS compliance status, pending grievances, recent incidents. System flags any violations (unregistered workers, wages below minimum, overdue statutory remittances). P4 can request supporting documents. Can schedule physical inspection only if flags warrant it. Journey ends with inspection report auto-generated and shared with P1/P2.
+UJ-6. Union Rep registers members and manages CBA.
+P5 opens platform. Searches workers by site, contractor, or name. Sends membership invitation to eligible workers. Worker accepts via app — subscription deduction is authorized. System auto-deducts union fees from wage payout and remits to union account. P5 uploads CBA terms (wage floor, overtime premium, safety conditions). System enforces CBA terms in wage computation and flags violations. Journey ends with membership list, deduction report, and CBA compliance dashboard.
+UJ-7. Regulatory body reconciles EPFO filings against actual wages.
+P6 (EPFO official) receives ECR from employer. Platform has independent attendance and wage data. System generates a reconciliation report: workers reported to EPFO vs. actual workers on site, wages declared vs. wages computed, contributions due vs. contributions paid. P6 sees match/mismatch at a glance — actionable intelligence without a physical inspection.
+3. Architecture: Control Scale Model
+3.1 Design Principle: One Backend, Two Experience Modes
+The platform serves two distinct customer segments with fundamentally different needs. Rather than building two products, the architecture shares a single core engine and delivers differentiated experiences through a tiered UX layer.
+Dimension
+SMB Mode
+Enterprise Mode
+Target users
+Small companies, contractors directly operating the system
+Large companies, compliance-sensitive industries, multiple contractors
+IT maturity
+Low — self-service, minimal configuration
+High — controlled, governed, audited
+Price sensitivity
+High
+Low
+Onboarding
+WhatsApp / SMS / IVR, Excel import, self-service setup
+RBAC, approval workflows, audit logs, policy engine, HRMS/ERP integration
+Experience
+Simple UI + WhatsApp/SMS/IVR
+Dashboards + workflows + APIs
+
+3.2 Core Engine (Shared)
+These subsystems are identical across all modes:
+Attendance Engine — QR, face, geofence, IVR check-in/out; offline queue and sync
+Payroll & Wage Computation Engine — attendance aggregation, overtime calculation, deduction application; same rules engine, same compliance templates
+Compliance Rules Engine — statutory deduction computation, register generation, filing-ready reports; state/industry-specific rule sets
+Worker Registry — Aadhaar-verified identity, skill profiling, blacklist/whitelist, portable digital identity
+3.3 Experience Layer (Tiered per Mode)
+Feature
+SMB (Contractor-Led)
+Enterprise (P1-Led)
+Onboarding
+WhatsApp wizard, SMS link, IVR voice flow + Excel bulk import
+RBAC-controlled portal, approval workflows, API-based bulk import
+Attendance
+Simple check-in/out via app or missed-call IVR
+Multi-method (QR at gates, face kiosk, geofence), supervisor overrides, shift tracking
+Payroll
+Auto-calculated wages, simple payslip via WhatsApp
+Approval chains, cost-centre allocation, audit-logged corrections
+Compliance
+Auto-generated registers, inspection-ready PDFs
+Policy engine (rules per company/site/unit), approval workflows, integration with existing HRMS/ERP
+Reporting
+Basic worker list, attendance summary, wage report
+Advanced dashboards, compliance exports, contractor scorecards, custom report builder
+Access Control
+Single contractor admin
+Full RBAC (site manager, compliance officer, finance, HR, auditor), audit trails
+
+3.4 Control Levels (L1–L5)
+Users progress through control levels based on their role, not a fixed tier. A single P1 account may have workers across L1-L5.
+Level
+Target
+UX Channel
+Complexity
+L1
+Workers with basic phones
+IVR / SMS / missed-call
+Minimal — check-in/out only
+L2
+Workers with smartphones
+Mobile app (icon-driven, voice)
+Basic — attendance + earnings + ID card
+L3
+Contractor-managed SMB
+Mobile + WhatsApp web
+Medium — self-service onboarding, payroll
+L4
+Enterprise workflows
+Web dashboard + approvals + RBAC
+High — governance, policies, audit
+L5
+Fully integrated enterprise HRMS
+APIs + custom integrations + data sync
+Enterprise — ERP/HRMS integration layer
+
+3.5 Key Architectural Rules
+Do not build two products. One backend, two experience modes. All data, all rules, all compliance engines are shared.
+Complexity must increase gradually, not randomly. Each control level adds capabilities without breaking the previous level's experience. A user at L2 sees a simple interface; a user at L4 sees the full governance tooling.
+SMB mode must never show Enterprise controls. The SMB interface hides RBAC, audit logs, policy engine, and integration settings. Conversely, Enterprise mode provides these as core features, not upsells.
+The Compliance Graph spans all levels. Worker history, contractor trust scores, and compliance records are shared across L1-L5. A worker who checks in via IVR (L1) on one site has the same portable digital identity as a worker managed by an enterprise HRMS (L5) on another.
+3.6 Competitive Advantage
+Most competitors serve one segment:
+SalaryBox, Smartstaff — SMB/small contractor only
+BetterPlace, Keka, greytHR — Enterprise only
+The Control Scale Model enables a unique positioning: a unified workforce compliance platform spanning SMB to enterprise with adaptive control levels. A large construction company can manage workers via its enterprise dashboard (L4-L5) while the same workers check in via IVR (L1) and their contractors use the SMB interface (L3) — all on the same platform, all sharing the same Compliance Graph.
+3.7 Risks and Mitigations
+Risk
+Mitigation
+SMB UX becomes too complex if Enterprise features leak
+Strict UI isolation; SMB mode has no access to Enterprise settings
+Enterprise feels underpowered
+Enterprise mode built for governance from day one (RBAC, audit logs, policy engine are not retrofits)
+Product becomes inconsistent
+Design system with two distinct but related visual languages; shared component library with mode-specific wrappers
+Dual-mode doubles frontend effort
+Single React Native codebase with mode flags; 80% of components shared, 20% mode-specific
+
+4. Glossary
+Principal Employer — The entity (factory, construction firm, logistics company) that engages contract labour and bears primary statutory responsibility under the CL(R&A) Act.
+Labour Contractor — The third-party supplier who employs daily-wage workers and deploys them at principal employer sites.
+Daily-Wage Worker — An individual employed on a daily or piece-rate basis, not on a monthly salary, in construction, manufacturing, logistics, agriculture, hospitality, or related sectors.
+Site — A physical location where workers are deployed (construction site, factory floor, warehouse, hotel, etc.). Has a geofence boundary and assigned contractors.
+Worker ID Card — Digital identity card issued by the platform with QR code, photo, name, skill grade, and embedded ₹2,000 accident benefit valid at any hospital in India.
+EWA (Earned-Wage Access) — Feature allowing workers to withdraw a portion of accrued but unpaid wages before the scheduled pay cycle.
+CBA (Collective Bargaining Agreement) — A negotiated agreement between a union and employer(s) covering wages, hours, and working conditions.
+EPFO ECR — Electronic Challan cum Return filed monthly with the Employees' Provident Fund Organisation.
+TDS 192/194C — Tax Deducted at Source under the Income Tax Act: Section 192 (salary) and Section 194C (contract payments).
+CL(R&A) Act — Contract Labour (Regulation and Abolition) Act, 1970 — principal law governing contract labour in India.
+BOCW Act — Building and Other Construction Workers (Regulation of Employment and Conditions of Service) Act, 1996.
+Geofence — Virtual geographic boundary around a site used for automated attendance check-in/check-out.
+Compliance Score — A numeric rating (0-100) for each contractor/site reflecting adherence to statutory obligations, calculated from attendance, wage, EPFO/ESIC/TDS filing, and grievance data.
+Skill Grade — Classification of a worker's skill level (Unskilled, Semi-Skilled, Skilled, Highly Skilled) used for wage computation and job matching.
+IVR — Interactive Voice Response system used for phone-based user interactions. Workers dial a toll-free number and use DTMF or voice commands to perform actions (check-in, view wages, etc.).
+DSC — Digital Signature Certificate used for legally valid electronic signatures. Required for EPFO ECR submission and other government portal filings.
+ASR — Automatic Speech Recognition technology used for converting spoken language into text. Powers the voice navigation feature in the worker app.
+TAN — Tax Deduction and Collection Account Number issued by the Income Tax Department. Required for TDS deduction and filing.
+5. Features
+5.0 Core Data Model
+Core entities and relationships (full schema in architecture doc):
+PrincipalEmployer: id, legal_name, registration_number, state, industry, tan, epfo_code, esic_code, tier (standard/premium)
+Site: id, employer_id, name, address, geofence_polygon, state, site_type (factory/construction/warehouse), applicable_act (Factories/BOCW), status
+Contractor: id, legal_name, pan, gstin, bank_account, epfo_sub_code, esic_sub_code, tier, status
+Worker: uid (portable across contractors), aadhaar_hash, name, dob, photo_url, bank_upi, skill_grade, status (active/blacklisted/inactive), created_at
+WorkerContractorLink: worker_uid, contractor_id, site_id, start_date, end_date, agreed_rate, rate_type (daily/hourly/piece)
+Shift: id, worker_uid, site_id, contractor_id, scheduled_start, scheduled_end, break_minutes, checkin_at, checkout_at, checkin_method, hours_worked, overtime_hours, status
+WageRun: id, contractor_id, site_id, period_start, period_end, status (draft/approved/disbursed), created_at
+WageRunLine: id, wagerun_id, worker_uid, gross_wages, epf_employee, eps_employer, epf_employer, esic_employee, esic_employer, tds_192, pt, cess, union_sub, advance_deduction, net_pay
+StatutoryFiling: id, employer_id, filing_type (ECR/ESIC/TDS24Q/PT), period, status, submitted_at, reference_number
+Retention: Worker records — permanent. Wage and attendance records — 7 years (statutory). Audit logs — 7 years.
+5.1 Worker Onboarding & Skill Registry
+Description: Digital onboarding of daily-wage workers using Aadhaar-based identity verification, face capture, and skill profiling. Workers without smartphones can be onboarded via a shared device at the site or through their contractor's phone. A blacklist/whitelist system prevents re-onboarding of problematic workers. Each worker receives a persistent digital identity that travels across contractors and sites. Realizes UJ-2, UJ-3.
+Functional Requirements:
+#### FR-0A: DPDP-compliant consent capture
+Before any data collection (Aadhaar scan, face capture, GPS), system must obtain explicit, informed consent. Consent must be:
+Presented in worker's language (10 Indian languages)
+Available as voice playback (IVR / in-app audio)
+Purpose-specific: separate consent for each data type: (a) Identity verification (Aadhaar, face), (b) Location (GPS — for attendance only, not background), (c) Wage and bank data (for disbursement), (d) Health data (if health checkup module used — v2)
+Revocable: worker can withdraw consent per data type
+Recorded: consent timestamp, language, channel, version stored in immutable audit log per DPDP Act §6
+Consent UI: Audio narration + icon per purpose (no text-only). Single-tap confirm per purpose (not one blanket checkbox). "No" path must not block worker from all platform features (worker without GPS consent uses IVR/QR check-in instead).
+Owner: Legal + UX. Legal review required before design freeze.
+#### FR-1: Aadhaar-based identity verification
+Contractor can scan a worker's Aadhaar (physical card QR or e-Aadhaar XML) to auto-populate name, date of birth, and address. System verifies against UIDAI. Worker must provide a live face capture matched against Aadhaar photo. Realizes UJ-2.
+Consequences (testable):
+Aadhaar verification completes within 5 seconds on a 4G connection.
+Face match confidence threshold configurable (default 80%).
+Verification fails gracefully with clear error message if Aadhaar is invalid or face does not match.
+#### FR-1A: Aadhaar fallback onboarding
+If UIDAI auth is unavailable (API returns 503, auth license revoked, or network failure), contractor can onboard worker using government ID scan (Voter ID / Driving Licence / Ration Card) + live face capture. System performs OCR on ID document to extract name and DOB. Face capture is stored against worker profile for future de-duplication (no biometric auth against UIDAI). Worker profile is flagged as "Aadhaar-unverified" and can be upgraded to verified status once UIDAI auth is available. Unverified workers can still receive ID card, attend shifts, and receive wages — verification status shown on card.
+Trigger: FR-1A activates automatically if UIDAI API returns 503 or auth license is revoked. No manual switching needed.
+#### FR-2: Skill profiling and grade assignment
+During onboarding, contractor assigns a skill grade (Unskilled / Semi-Skilled / Skilled / Highly Skilled) with optional supporting certification (ITI certificate, PMKVY, employer reference). System suggests grade based on previous work history if worker exists in the registry. Realizes UJ-2.
+Consequences (testable):
+At least one grade must be assigned for onboarding to complete.
+Certifications can be uploaded as photo/PDF and stored against worker profile.
+Grade can be upgraded by any future P1/P2 with appropriate permissions.
+#### FR-3: Blacklist/whitelist management
+Principal employer and labour inspector can mark workers as blacklisted with a reason. Blacklisted workers cannot be onboarded by any contractor on that employer's sites. Workers can dispute blacklist status via the grievance system. Realizes UJ-2.
+Consequences (testable):
+Onboarding attempt by blacklisted worker shows blocker with reason and dispute option.
+Blacklist applies across all sites for the marking employer.
+Blacklist is visible to the worker (with reason) in their app.
+#### FR-4: Portable worker identity
+Worker profile persists across contractors and sites. When a new contractor onboards the same worker, the system recognizes the UID and reuses existing data. Work history (shifts, wages, incidents, complaints) accumulates. Realizes UJ-2, UJ-3.
+Consequences (testable):
+Worker can be associated with multiple contractors simultaneously.
+Work history is never deleted — only appended.
+Worker can access their full work history in their app regardless of current contractor.
+5.2 Attendance Management
+Description: Multi-modal attendance capture designed for daily-wage workers with diverse literacy levels and phone access. Supports QR code scanning at site entrance, face recognition on the worker's or contractor's phone, geofence-based auto check-in, and toll-free IVR for workers without smartphones. Enforces statutory rest breaks, weekly rest days, spread-of-hours limits, and cross-site cumulative hour caps. Attendance data flows directly into wage computation. Realizes UJ-3.
+Functional Requirements:
+#### FR-5: Multi-modal check-in and check-out
+Worker can check in using any of:
+Scan site QR code with their app camera.
+Face scan on their own phone (offline-capable, syncs when connected).
+Face scan on contractor's shared device.
+Toll-free IVR call (worker dials, enters worker ID via IVR or operator-assisted).
+NFC tap on contractor's phone if worker has NFC-enabled ID card.
+Geofence enforcement: check-in is only accepted when the worker's device GPS is within the site geofence boundary. GPS is bypassed for IVR and contractor-device check-in (location logged as contractor device location). Realizes UJ-3.
+Consequences (testable):
+Check-in completes in under 3 seconds on 4G.
+Offline check-ins queue locally and sync when connectivity returns; conflicts resolved by server timestamp.
+IVR check-in completes in under 60 seconds (including DTMF entry).
+Duplicate check-in detection within same shift.
+Face recognition: FRR ≤5% in normal conditions; FAR ≤0.1%. ≥90% recognition under partial occlusion (helmet, dust mask), direct sunlight, shadow, artificial construction lighting, 30-80cm distance.
+If face confidence score < threshold: fall back to QR scan, not rejection. Worker is never blocked by face failure.
+Liveness detection mandatory to prevent photo spoofing.
+Face recognition must be validated on a dataset of 500+ Indian construction worker photos (diverse lighting, PPE, skin tones) before v1 release.
+#### FR-6: Shift assignment and overtime calculation
+Contractor or site supervisor assigns shifts (start time, end time, break duration) per worker or per group. System computes actual hours from check-in/out, deducts break, calculates overtime (1.5× or 2× per industry/state rules). Overtime requires supervisor approval for calculation. Realizes UJ-3.
+Consequences (testable):
+Overtime is triggered when EITHER condition is met (both are enforced independently):
+Daily: actual hours > 9h/day (Factories Act) / actual hours > 8h/day (BOCW Act — construction sites)
+Weekly: cumulative hours > 48h in 7-day rolling window
+Site type determines applicable daily threshold (factory vs. construction). Both daily and weekly triggers apply simultaneously.
+Supervisor receives notification when overtime is triggered; must approve or reject within 24 hours or auto-approved.
+Shift swap between workers requires mutual consent + supervisor approval.
+#### FR-6A: Mandatory rest break enforcement
+System enforces minimum rest breaks within every shift (Factories Act 1948 §54, BOCW Act 1996 §28, Code on Wages 2019 §13):
+Shift ≤ 5 hours: no mandatory break required
+Shift 5-8 hours: minimum 30-minute break mandatory
+Shift > 8 hours: minimum 30 minutes + additional 30 minutes for each additional 5-hour block
+Break time is NOT counted as hours worked for wage computation or overtime threshold calculation
+System behaviour: Shift assignment UI shows break slot as part of shift structure (not optional field). If supervisor attempts to record >5 continuous hours without break, system flags a violation alert. Actual break taken is recorded at check-in/out level. Missed/shortened break flagged in compliance log as Factories Act / BOCW Act violation.
+Consequences (testable):
+Wage computation always deducts scheduled break from paid hours unless break is explicitly waived by worker with supervisor approval (waiver logged for audit)
+Sites with >10% break violation rate in a month receive amber compliance flag on dashboard
+Break data included in attendance register generated for statutory inspection
+#### FR-7: Cross-site cumulative hours tracking and weekly rest
+System tracks total hours a worker has worked across all sites and all contractors within the past 7 days. Enforces a hard cap of 48 hours in 7 consecutive days and 11-hour daily rest between shifts. Blocks new shift assignment if cap would be exceeded. Every worker is entitled to 1 rest day per 7-day period (Factories Act §52, BOCW Act §30). Realizes UJ-3.
+Consequences (testable):
+Shift assignment is rejected if it would cause 48-hour weekly cap violation.
+Worker is blocked from checking in at a new site if fewer than 11 hours since last check-out.
+Principal employer can request an exception for specific high-demand periods.
+Weekly rest day is tracked per worker; consecutive 6-day work triggers a compliance flag.
+#### FR-7A: Weekly rest day tracking and enforcement
+Every worker is entitled to 1 rest day per 7-day period (Factories Act §52, BOCW Act §30). System behaviour:
+Shift planning UI highlights when a worker has been assigned shifts on 6 consecutive days
+On day 7, system blocks new shift assignment unless: (a) Compensatory rest day has been scheduled within 3 days before or after, AND (b) Supervisor override is logged with reason
+Compensatory rest day must appear in schedule before override is accepted
+Weekly rest day is paid under Code on Wages 2019
+Consequences (testable):
+Worker's 7-day shift calendar shows rest day clearly
+Absence of rest day triggers violation flag in compliance dashboard within 24 hours
+Violation is included in compliance score penalty calculation
+#### FR-7B: Spread of hours enforcement
+Spread of hours = time from first check-in to last check-out on any calendar day (including breaks). Factories Act §56 limits spread to 10.5 hours (extendable to 12 with notice). System behaviour:
+Spread exceeding 10.5 hours triggers supervisor alert
+Spread exceeding 12 hours is a hard block on new shift extension; requires state factory inspector notification (flagged in compliance log)
+Spread data recorded in daily attendance register
+Cross-site spread: if worker checks in at multiple sites on same day, combined spread is tracked across both
+Consequences (testable):
+Alert fires when spread crosses 10.5h mark in real time
+Spread data included in attendance register export
+5.3 Payroll & Wage Computation
+Description: Automated wage computation from attendance data, applying skill-grade rates, overtime multipliers, statutory deductions, and union subscriptions. Supports daily wage, piece rate, and hourly wage models. Generates payslips and wage registers. Realizes UJ-3, UJ-4.
+Functional Requirements:
+#### FR-8: Wage computation engine
+System computes gross wages per worker per pay cycle from attendance hours × agreed rate, plus overtime, plus any bonuses or allowances. Rate is determined by: (a) contractor-worker agreed rate, (b) minimum wage floor for skill grade and state, (c) CBA rate if applicable — whichever is highest. Realizes UJ-3.
+Consequences (testable):
+Computed wage never falls below applicable minimum wage.
+System flags if contractor is consistently paying floor rates to all workers (indicating potential grade inflation).
+Piece-rate computation converts pieces to equivalent daily wage for minimum wage check.
+#### FR-8A: Minimum wage — hard system floor
+Minimum wage is a HARD FLOOR. The system must never allow disbursement below the applicable minimum wage (Code on Wages 2019 §6). Minimum wage = Basic wage + VDA. System tracks both components separately. Neither component can be below the notified floor.
+State-wise floor database: Platform maintains minimum wage table per: State × Skill grade (Unskilled/Semi/Skilled/Highly Skilled) × Industry (Construction/Manufacturing/General) × Zone (A/B/C where applicable). Updated centrally whenever any state revises rates (typically every 6 months). Revision history maintained with effective dates.
+Hard enforcement rules:
+Wage computation engine rejects any rate below floor before calculating deductions — not after
+Contractor CANNOT set agreed_rate below floor; system replaces with floor rate and flags the attempt
+If CBA rate > floor: CBA rate applies (FR-31)
+If contractor rate > floor: contractor rate applies
+Minimum applies: whichever is highest of (statutory floor, contractor rate, CBA rate)
+NO override allowed under any circumstance. No principal employer, no contractor, no admin user can authorise payment below statutory minimum. This is a platform-level absolute rule.
+Audit trail: Every wage computation logs applicable minimum wage (state, grade, industry, zone, effective date), rate applied, source (floor / contractor / CBA). Any contractor attempt to set below-floor rate is logged as a "minimum wage violation attempt" visible to P1 and P4.
+Consequences (testable):
+System test: attempt to set rate below floor → rejected with error citing applicable minimum wage and statute
+Rate revision test: on effective date of state revision, all affected workers auto-upgraded to new floor rate
+Payslip shows: "Minimum wage (State X, Skilled, Zone A): ₹XXX/day — Rate applied: ₹XXX/day (floor / contracted)"
+#### FR-9: Statutory deduction engine
+System auto-computes all applicable deductions per pay cycle:
+EPF:
+Employee contribution: 12% of basic wages
+Employer contribution: 12% of basic wages, split as:
+  - 3.67% → EPF account
+  - 8.33% → EPS (Employee Pension Scheme)
+Employer admin charges (separate from contribution):
+  - 0.50% → EPF administration
+  - 0.50% → EDLI (Employee Deposit Linked Insurance)
+Total employer outgo per worker: 13% of basic wages
+ESI:
+Employee contribution: 0.75% of gross wages
+Employer contribution: 3.25% of gross wages
+Eligibility: worker's gross monthly wages ≤ ESIC_WAGE_CEILING
+ESIC_WAGE_CEILING: centrally managed config variable
+  - Current value: ₹21,000/month (effective since 2017)
+  - Updated by platform admin when government revises threshold
+  - History maintained in config audit log with effective dates
+  - Change propagates to all sites automatically on effective date
+TDS:
+TDS 192: Apply to workers whose projected annual income exceeds basic exemption limit (₹2.5L old regime / ₹3L new regime). Deduct monthly from wage payout. Applies to workers on direct payroll with annual wages above threshold only.
+TDS 194C: See §5.5 Tax & Statutory Deduction Engine — this is deducted from contractor invoice settlement, not from worker wages.
+Professional tax: State-specific slab
+Labour welfare cess: State-specific
+Deduction rules are configurable per site state. Realizes UJ-3.
+Consequences (testable):
+Deduction computation matches statutory rules for all 28 states + 8 UTs.
+Changes in deduction thresholds (e.g., ESI wage limit revision) are auto-pushed centrally, not configured per site.
+Worker sees gross wages, all deductions, and net pay in a single screen.
+#### FR-10: Net pay disbursement
+System generates disbursement instructions for net pay to worker's UPI-linked bank account (or alternative: digital wallet, cash pickup code at partner outlet). Supports split disbursement if worker works for multiple contractors in same pay cycle. Realizes UJ-3.
+Consequences (testable):
+Disbursement instruction reaches payment gateway within 1 hour of pay cycle closure.
+Failed transfers are retried with escalation to P2 after 3 failures.
+Worker receives SMS notification when payment is initiated and when settled.
+#### FR-10A: Statutory wage payment timing enforcement
+System enforces payment timing per Code on Wages 2019 §17:
+Establishment < 1,000 workers: wages must be disbursed by Day 7 after wage period ends
+Establishment ≥ 1,000 workers: wages must be disbursed by Day 10 after wage period ends
+Daily wage workers (paid per day worked): payment must reach worker by end of Day 2 after work day
+System behaviour: Wage run closure auto-triggers disbursement SLA timer. Day 5 (or Day 8): escalation alert to P1 and P2 if disbursement not yet initiated. Day 7 (or Day 10): compliance violation flag raised; notified to P4 if configured. Late disbursement days recorded against contractor compliance score.
+Consequences (testable):
+SLA timer starts automatically on wage run approval
+Alert to P1/P2 on day 5/8 if disbursement not initiated
+Compliance violation flag auto-raised on day 7/10
+5.4 Worker ID Card with Accident Benefit
+Description: Every onboarded worker receives a digital ID card (QR code + photo + name + skill grade + worker ID) that embeds ₹2,000 accident benefit valid at any hospital in India. The card is accessible in the app, printable as a physical card, and verifiable by any contractor or inspector by scanning the QR code.
+Functional Requirements:
+#### FR-11: Digital ID card generation
+System generates a digital ID card for each onboarded worker with: photo, full name, worker ID, skill grade, QR code linking to verified profile, issue date, and embedded accident benefit badge (if covered under Standard tier or above). Card is available as in-app view, downloadable PDF, and printable template. QR code scan shows: worker is verified, current contractor, active status, and benefit tier (Basic: accident incident reporting only / Standard+: full accident cover). Realizes UJ-2.
+Consequences (testable):
+QR code scan resolves to worker verification page in under 2 seconds.
+PDF card can be printed on standard 86×54mm card stock.
+Card auto-updates QR code data when worker changes contractor.
+#### FR-12: Accident benefit claim
+Worker (or treating hospital) files claim by scanning QR code on the card and submitting: hospital name, doctor name, diagnosis, estimated treatment cost. Benefit of ₹2,000 is auto-approved for claims meeting criteria (accident-related, any hospital in India, within validity period). Excess beyond ₹2,000 is referred to partner insurance provider. Realizes UJ-3.
+Consequences (testable):
+Claim approval or rejection communicated within 2 hours of submission.
+Payment to hospital via UPI within 24 hours of approval.
+Claim history visible to worker in app.
+[DECISION REQUIRED] Accident benefit funding model:
+Option
+Description
+Risk
+Timeline
+A: Self-funded (simpler, riskier)
+Platform bears ₹2,000 per claim from operating margin. At 10,000 workers, 2% monthly claim rate: 200 × ₹2,000 = ₹4L/mo cost vs ₹7.5L/mo revenue. Viable below ~15,000 workers.
+Claim rate spike in high-hazard site cohort
+Immediate
+B: Insurer-backed (scalable)
+Partner with micro-insurance provider (Star Health, Niva Bupa, Onsurity/Plum). Platform pays premium ~₹15-25/worker/mo. Insurer bears claim risk.
+Requires IRDAI-compliant product, partner contracting, hospital network onboarding
+2-3 months additional
+
+Recommended: Start with Option A for first 5,000 workers, contract Option B partner in parallel, switch at 10,000+. Add liability reserve to budget. Owner: CFO / founding team. Deadline: before seed close.
+5.5 Tax & Statutory Deduction Engine
+Description: Centralized engine that computes, tracks, and reports all statutory deductions at the worker and employer level. Handles EPF, ESI, TDS (192 and 194C), professional tax, labour welfare cess, GST reverse charge, and any state-specific levies. Generates returns, challans, and Form 16/16A. Realizes UJ-7.
+Functional Requirements:
+#### FR-13: Multi-statute deduction rules engine
+System maintains a rules database covering all applicable statutes per state and industry. Each deduction has: trigger condition, calculation formula, employer share, employee share, threshold/slab where applicable, filing frequency (monthly/quarterly/annually), and filing destination (portal, form number). Rules are centrally updated when statutory changes occur. Realizes UJ-5, UJ-7.
+Consequences (testable):
+New statute or rate change is applied via central configuration push — no per-site updates.
+Rules engine audit logs every computation with source regulation citation.
+System calculates across multi-state operations correctly when worker is deployed across state lines.
+#### FR-14: Bulk EPFO ECR generation
+System auto-generates the monthly Electronic Challan cum Return for each employer establishment. ECR data is populated from actual attendance and wage data. Contractor reviews and submits. System maintains submission history and tracks payment status. Realizes UJ-7.
+Consequences (testable):
+ECR generation is one-click from the wage run.
+System flags mismatches between wages paid to workers and wages declared in ECR.
+Late or missed ECR submissions trigger notifications to P1 and P6.
+#### FR-15: TDS 192 (worker salary deduction)
+System computes TDS 192 per worker whose projected annual income exceeds basic exemption limit. Generates quarterly TDS returns (Form 24Q). Issues Form 16 to workers annually. TDS certificates are visible in worker app. Realizes UJ-3, UJ-7.
+Consequences (testable):
+TDS computation matches IT department's filing portal validation rules.
+Form 16 is auto-generated by 31st May each year for the preceding financial year.
+#### FR-15A: TDS 194C (contractor payment deduction)
+System computes TDS 194C on payments made by Principal Employer (P1) to Labour Contractor (P2). This is deducted from contractor invoice settlement — NOT from worker wages.
+Rate: 1% (individual/HUF) or 2% (others) of contract value
+Threshold: single payment > ₹30,000 or annual aggregate > ₹1,00,000
+Generates quarterly TDS return (Form 26Q)
+Issues Form 16A to contractors
+System tracks cumulative contractor payments across all sites to determine threshold crossing
+Consequences (testable):
+TDS 194C is shown on contractor invoice, not on worker payslip
+Threshold crossing auto-triggers TDS deduction on next invoice
+Form 26Q generated quarterly with contractor-wise break-up
+#### FR-15B: GST reverse charge on manpower supply
+Applies to Principal Employer (P1) when receiving manpower supply services from labour contractor.
+Rate: 18% GST under RCM (Reverse Charge Mechanism)
+This is an employer-side AP tax, NOT a payroll deduction
+System generates GST RCM entry per contractor invoice
+P1 pays GST directly to government; claims ITC if eligible
+Module: Invoice reconciliation / accounts payable, not payroll
+Consequences (testable):
+GST RCM is computed per contractor invoice, not per worker
+ITC eligibility is tracked and reported in GST returns
+System generates GSTR-1 / GSTR-3B ready entries for P1's GST filing
+#### FR-16: Professional tax and cess filing
+System computes and generates state-specific professional tax returns and labour welfare cess returns per the frequency and format required by each state's labour department. Realizes UJ-7.
+Consequences (testable):
+Professional tax slabs are maintained per state and updated centrally.
+Late filing penalties are auto-calculated and flagged.
+5.6 EPFO / ESIC / GST Integration
+Description: The platform submits statutory data to government portals (EPFO, ESIC, GST) on behalf of the employer — not merely generating reports for manual upload. This includes assisted EPFO ECR filing, ESIC return filing, and GST RCM compliance for manpower supply. This is the platform's core differentiator: transaction-level compliance, not paper-trail records management. Realizes UJ-7.
+Functional Requirements:
+#### FR-17: EPFO portal submission
+System connects to the EPFO unified portal API for: UAN generation, ECR filing, PF remittance challan generation, member profile updates, pension scheme enrollment (EPS), and member death/disablement claims. Submissions are authenticated using employer credentials stored in an encrypted vault. Realizes UJ-7.
+Consequences (testable):
+Each submission attempt is logged with full request/response for audit.
+Submission failure retries with exponential backoff (max 3 attempts).
+Worker UAN is linked and visible in worker profile within the platform.
+#### FR-18: ESIC portal submission
+System connects to ESIC portal for: employer registration code creation, employee registration, contribution period filing, accident report filing, and benefit eligibility verification. Realizes UJ-7.
+Consequences (testable):
+ESIC code is generated and linked at site setup if eligible.
+Contribution returns are auto-filed every contribution period (April-September, October-March).
+Worker ESIC eligibility (wages ≤₹21,000/mo) is auto-checked and flagged.
+#### FR-19: Compliance reconciliation dashboard
+System generates a reconciliation view per site or per employer: workers registered in EPFO vs. workers on site, wages declared in ECR vs. wages computed from attendance, contributions due vs. contributions paid. Discrepancies are highlighted with drill-down to worker level. Realizes UJ-5, UJ-7.
+Consequences (testable):
+Reconciliation report is generated on demand and at month-end automatically.
+Discrepancies >5% trigger alert to P1 and to P6 if configured.
+5.7 Transportation Management
+Description: Manages daily pickup and drop of workers via GPS-tracked trips. Route planning, geofenced boarding check-in, headcount verification, and trip cost allocation to contractors/sites. Designed for labour-intensive sites where transport logistics are a significant operational cost.
+Functional Requirements:
+#### FR-20: Trip planning and assignment
+Principal employer or site supervisor creates a trip: pickup points, drop sequence, vehicle capacity, assigned workers, estimated time. Trip is assigned to a driver who confirms via their app. Workers receive notification with pickup time and location. Realizes P1 ops.
+Consequences (testable):
+Trip can be planned up to 7 days in advance.
+Vehicle capacity enforcement prevents over-assignment.
+Trip assignment notification sent to all workers via SMS and app push.
+#### FR-21: Boarding check-in with geofence
+Worker checks in for boarding by scanning a QR code at the pickup point or via geofence when within 100m of the pickup location at the scheduled time. Driver sees real-time boarding status of all assigned workers. Missed workers are flagged for follow-up. Realizes UJ-3.
+Consequences (testable):
+Boarding check-in completes with or without internet (offline queue).
+Driver receives notification when all workers are boarded.
+Un-boarded workers receive automated SMS "Where are you?" with option to report delay or cancel.
+#### FR-22: Trip completion and cost allocation
+Driver confirms trip completion. System computes trip cost (vehicle cost + driver time + distance) and allocates to the site/project. Cost per worker per trip is calculated for analytics. Realizes P1 analytics.
+Consequences (testable):
+Trip cost is auto-allocated to the correct cost center/project.
+Per-worker transport cost appears in site-level analytics.
+5.8 Food Provision Management
+Description: On-site meal management — headcount planning, meal confirmation, vendor reconciliation, and cost allocation. Designed for sites where food is provided as part of the daily wage arrangement.
+Functional Requirements:
+#### FR-23: Meal planning and headcount confirmation
+Contractor or supervisor sets meal plan per shift: vegetarian/non-vegetarian count, meal timing, vendor assignment. Workers confirm meal preference for the day via app or IVR. Headcount is locked 2 hours before meal time. Realizes P1 ops.
+Consequences (testable):
+Headcount confirmation is a single tap for the worker (defaults to previous day's preference).
+Vendor receives confirmed headcount by SMS 1.5 hours before meal time.
+Overage >10% requires supervisor override.
+#### FR-24: Meal service confirmation and reconciliation
+Vendor marks meal service as complete with photo evidence (meal at site). Workers can confirm receipt or report non-receipt. System reconciles planned vs. actual vs. confirmed meals. Discrepancies flagged for settlement. Realizes P1 analytics.
+Consequences (testable):
+Meal receipt confirmation is a single tap or IVR press.
+Non-receipt report by >20% of workers triggers escalation to P2.
+5.9 Health Checkup Management
+Description: Scheduling, tracking, and fit-to-work certification for mandatory and voluntary health checkups. Integration with empanelled hospitals and diagnostic labs. Ensures compliance with BOCW Act (annual health checkup) and Factories Act (pre-employment and periodic medical exams).
+Functional Requirements:
+#### FR-25: Checkup scheduling and tracking
+System schedules health checkups based on: statutory frequency (annual for BOCW, pre-employment for Factories Act), role-based requirements (hazardous material handling, heavy machinery operation), and worker age. Worker receives notification with appointment details. Realizes P1 compliance.
+Consequences (testable):
+Checkup due flags are visible on worker profile with amber (within 30 days of due) and red (overdue) status.
+Worker can reschedule appointment twice; further changes require supervisor approval.
+#### FR-26: Fit-to-work certification
+Empanelled hospital or lab uploads checkup report to the platform. Doctor certifies fit-to-work with optional restrictions (e.g., "no heavy lifting above 15kg"). System updates worker status and flags any restrictions to shift assignment engine. Realizes UJ-3.
+Consequences (testable):
+Unfit status blocks the worker from being assigned shifts.
+Restricted-duty workers are only assigned to compatible roles.
+5.10 Advance & Loan Management
+Description: Workers can request advances against accrued but unpaid wages. System evaluates eligibility, auto-approves within limits, and manages repayment through auto-deduction from future wages. Realizes UJ-4.
+Functional Requirements:
+#### FR-27: Advance request and eligibility check
+Worker requests an advance via app or IVR. System checks: minimum tenure with current contractor (default 15 days, configurable), existing advance balance, advance limit (default 50% of accrued but unpaid wages, configurable by P1/P2), repayment history. Realizes UJ-4.
+Consequences (testable):
+Eligibility check completes in under 3 seconds.
+Reason for rejection (if any) is communicated clearly to worker.
+Advance within auto-approval limit is processed immediately; above limit requires P2 approval.
+#### FR-28: Advance disbursement and repayment
+Approved advance is disbursed via UPI within minutes. Repayment is auto-deducted from future wage payments: deduction per pay cycle (default 25% of net wages, configurable by worker within limits). Worker sees repayment schedule in app. Realizes UJ-4.
+Consequences (testable):
+Disbursement is initiated within 5 minutes of approval (auto) or 60 minutes (manual approval).
+Repayment schedule is shown to worker before they confirm the advance.
+Late repayment flags reduce future advance eligibility.
+5.11 Union & CBA Management
+Description: Digital infrastructure for union membership, subscription deduction and remittance, CBA enforcement, and union-integrated grievance escalation. Designed to bring the 54% collective bargaining coverage that Germany achieves to India's sub-20% reality. Realizes UJ-6.
+Functional Requirements:
+#### FR-29: Digital union membership management
+Union representative can search and invite workers to join the union. Worker accepts via app (single tap). Membership is recorded with: union ID, membership start date, subscription amount and frequency, and CBA coverage scope. Realizes UJ-6.
+Consequences (testable):
+Worker can see their union membership and CBA coverage in their app.
+Union can export member list for internal records.
+CSV export: UTF-8 encoding, comma delimiter, double-quote text qualifier, YYYY-MM-DD date format, YYYY-MM-DD HH:mm:ss datetime format, INR with two decimal places.
+PDF export: A4 portrait, embedded organization branding, generation timestamp, unique report identifier, page numbering.
+#### FR-30: Subscription deduction and remittance
+System auto-deducts union subscription from worker's wage payout at each pay cycle. Deductions are aggregated and remitted to the union bank account with per-worker breakdown. Realizes UJ-6.
+Consequences (testable):
+Deduction occurs at source (from gross wage) before net pay disbursement.
+Remittance to union occurs within 3 business days of pay cycle closure.
+Union receives remittance report with per-worker detail.
+#### FR-31: CBA enforcement in wage computation
+Union uploads CBA terms (minimum wage floor, overtime premium, working hours limits, safety conditions). System enforces CBA terms in wage computation — the highest rate among CBA, statutory minimum, and agreed rate applies. CBA violations are flagged to union and P6. Realizes UJ-6.
+Consequences (testable):
+CBA terms override lower rates automatically.
+Violation of CBA terms triggers alert to union rep and P2 within 1 hour.
+CBA renegotiation timeline is tracked and approaching-expiry notifications are sent.
+5.12 Incident & Safety Reporting
+Description: Workers and supervisors can report safety incidents, near-misses, and hazards with photo evidence. Reports trigger insurance claim, investigation workflow, and corrective action tracking. Realizes safety compliance under Factories Act and BOCW Act.
+Functional Requirements:
+#### FR-32: Incident reporting and classification
+Anyone with site access can report an incident: tap "Report Incident", select category (injury, property damage, near-miss, hazard, fire, chemical spill, security breach), add photo/video, describe in text or voice (voice note transcribed). System classifies severity (minor, moderate, critical) based on category and description keywords. Realizes P1 safety.
+Consequences (testable):
+Critical incidents (hospitalization, fatality, fire, structural collapse) trigger immediate SMS/WhatsApp to P1, P4, and designated safety officer.
+Incident report is auto-timestamped and geo-tagged.
+#### FR-33: Investigation workflow
+Safety officer assigned to investigate. System guides investigation: root cause analysis, corrective actions, preventive measures, responsible party, deadline. Corrective actions are tracked to closure. Realizes P1 safety.
+Consequences (testable):
+Overdue corrective actions escalate weekly to P1.
+Investigation report is auto-generated from inputs and stored against the incident.
+#### FR-34: Insurance claim trigger
+Injury or accident incidents trigger automatic insurance claim creation. System sends incident report + medical evidence to partner insurance provider. Claim status is tracked in platform. Realizes UJ-3 benefit.
+Consequences (testable):
+Claim is filed with insurer within 24 hours of incident report.
+Worker can track claim status in their app.
+5.13 Grievance Resolution
+Description: Structured grievance mechanism with escalation chain. Workers can submit grievances anonymously or identified. Grievances route through contractor → principal employer → union → labour inspector based on nature and severity. Realizes UJ-5.
+Functional Requirements:
+#### FR-35: Grievance submission
+Worker submits grievance via app or IVR: category (wage dispute, working conditions, harassment, discrimination, safety, benefit claim, other), description (text or voice), optional attachment. Attachments: max 5 per grievance, each ≤10MB, supported formats PDF/JPG/JPEG/PNG/DOCX — files scanned for malware before storage, unsupported types rejected with validation message. Grievance can be submitted anonymously (identity hidden from P2 but visible to P6). Realizes UJ-3, UJ-5.
+Consequences (testable):
+Anonymous grievances hide worker identity from all but P6.
+Grievance receives a tracking ID accessible to the worker.
+Wage-related grievances are auto-prioritized.
+#### FR-36: Escalation and resolution
+Grievance is first routed to P2 (contractor) with a 3-day resolution window. Unresolved or rejected → escalates to P1 (principal employer, 3-day window). Unresolved → escalates to union dedicated channel (if worker is a member) → finally to P4 (labour inspector, 7-day window). Each escalation level is recorded with resolution or pass-fail. Realizes UJ-5, UJ-6.
+Consequences (testable):
+Escalation is automatic when deadline expires without resolution.
+Worker receives SMS at each escalation step.
+All responses and resolutions are recorded in the grievance thread.
+#### FR-36A: Formal conciliation and arbitration pathway
+Extends FR-36 with a statutory dispute resolution pathway (Industrial Disputes Act 1947 §4, §10; Code on Industrial Relations 2020 §44).
+Stage 1 — Internal conciliation (days 1-15):
+Unresolved grievance after P1 rejection auto-generates a "Conciliation Notice" to both worker and employer
+System assigns a conciliation slot (date, time, mode: in-person / video call / IVR for worker)
+Both parties must respond within 5 days
+System records: conciliation date, parties present, issues discussed, settlement offer (if any), outcome
+Outcome options: Settled / Partially settled / Failed (with reason)
+Stage 2 — Arbitration referral (days 16-30):
+If conciliation fails, worker can elect arbitration (voluntary, per ID Act §10A)
+Platform generates arbitration referral document: dispute summary, evidence bundle (attendance records, wage register, communications), parties' positions
+Arbitrator selected from pre-approved panel
+Arbitration award recorded in platform; enforceable as per ID Act §10A(3b)
+Stage 3 — Labour Court / Tribunal referral:
+If arbitration declined or award disputed, platform generates complete case file for submission to Labour Court or Industrial Tribunal
+Case file includes: grievance thread, conciliation notes, attendance/wage evidence, inspection reports (if P4 involved)
+P4 notified at this stage
+Audit trail: Every step timestamped and immutable. Worker receives SMS at each stage transition. Settlement terms stored against worker + employer + site records permanently.
+Consequences (testable):
+Conciliation notice generated within 1 hour of P1 rejection of grievance
+Arbitration referral document generated in < 5 min from all platform data
+Labour Court case file export: PDF, complete, A4 portrait, page-numbered, with unique case reference
+5.14 Analytics & Insights
+Description: Dashboards and reports for principal employers, contractors, and regulatory bodies. Covers workforce productivity, compliance status, cost analysis, demand forecasting, and attrition prediction.
+Functional Requirements:
+#### FR-37: Workforce productivity dashboard
+Real-time dashboard for P1 showing: active workers today, attendance rate, hours worked, overtime %, output/worker (where measurable), absenteeism trend. Drill-down by site, contractor, shift, skill grade. Realizes P1 analytics.
+Consequences (testable):
+Dashboard refreshes within 30 seconds of data change.
+Data can be exported as CSV (UTF-8, comma delimiter, YYYY-MM-DD dates, INR with two decimals) or PDF (A4 portrait, branding, generation timestamp, report ID, page numbering).
+Custom date range comparison supported.
+#### FR-38: Compliance health dashboard
+Dashboard for P1 and P6 showing compliance status across all statutes per site: EPFO compliance %, ESI coverage %, TDS deduction accuracy %, professional tax filing status, inspection history, pending flags, compliance score (0-100). Realizes P1, P6.
+Consequences (testable):
+Compliance score is computed daily from 10+ weighted parameters.
+Score trend is charted with 30/60/90-day views.
+Sites with score <60 trigger an alert to P1.
+#### FR-39: Demand forecasting
+AI model predicts labour demand per site based on historical attendance, project milestones, seasonal patterns, and weather data. Generates recommended worker count for upcoming shifts. Realizes P1 ops.
+Consequences (testable):
+Forecast accuracy target: ±15% of actual demand on a 7-day horizon.
+Forecast is presented as recommended headcount per skill grade.
+#### FR-40: Attrition prediction
+AI model predicts worker attrition risk based on: attendance pattern changes, grievance history, wage consistency, tenure, distance from site, and anonymous survey data. At-risk workers are flagged with reason. Realizes P1.
+Consequences (testable):
+At-risk flag triggers weekly before attrition event.
+Model provides top-3 contributing factors per flagged worker.
+5.15 Voice / Icon / IVR Accessibility
+Description: A core design principle — the platform must be usable by workers with limited literacy and basic smartphones. Icon-driven UI, voice navigation in 10+ Indian languages, toll-free IVR for all key actions, and offline-capable operation.
+Functional Requirements:
+#### FR-41: Icon-driven navigation
+The worker app uses icons + minimal text (configurable language). All primary actions (check-in, check-out, view wages, request advance, report incident, submit grievance) are accessible within 2 taps of the home screen. Realizes UJ-3, UJ-4.
+Consequences (testable):
+Primary actions complete in ≤2 taps from any screen.
+Icon recognition rate ≥90% in task-completion testing with target-worker cohort (no text visible on icons).
+#### FR-42: Voice navigation
+All worker app screens support voice navigation in Hindi, English, and 8+ additional Indian languages (Tamil, Telugu, Kannada, Malayalam, Marathi, Gujarati, Bengali, Odia). Worker can tap the microphone icon and speak their intent. System processes using ASR and navigates or executes the action. Realizes UJ-3, UJ-4, UJ-5.
+Consequences (testable):
+Voice intent recognition accuracy ≥85% for each supported language.
+Critical actions (check-in, advance request) confirm with a voice prompt before execution.
+#### FR-43: Toll-free IVR
+All worker actions are available via toll-free IVR: check-in (dial, enter worker ID, confirm location), view wages, request advance, report incident, submit grievance. IVR supports Hindi and English at launch. Realizes UJ-3, UJ-4.
+Consequences (testable):
+IVR check-in completes in under 60 seconds.
+IVR is usable without a data plan or smartphone.
+5.16 Offline-First Architecture
+Description: The platform operates reliably in low-connectivity environments typical of construction sites, factories, and rural areas. Core functions work offline and sync when connectivity is available. No data loss during connectivity gaps.
+Functional Requirements:
+#### FR-44: Offline attendance capture
+Check-in and check-out work fully offline. Attendance records are queued on-device with timestamp and GPS (captured at check-in moment). Queue syncs automatically when connectivity is restored. Conflicts (e.g., duplicate check-in) are resolved by server timestamp. Realizes UJ-3.
+Consequences (testable):
+Offline queue capacity: 1,000+ attendance records.
+Sync recovery within 30 seconds of connectivity restoration.
+Zero data loss during up to 7 days of offline operation.
+Offline check-ins store: timestamp (device clock), GPS coordinates (at check-in moment), check-in method, device fingerprint, cryptographic hash of worker ID + timestamp.
+On sync, server validates: (a) device clock drift ≤ 5 minutes vs server time, (b) GPS coordinates within site geofence, (c) sequence plausibility (no teleportation between sites), (d) no duplicate entries for same worker + overlapping window.
+Offline face-match score stored with tamper-evident hash. Server rejects any offline face-match record where hash cannot be verified.
+>10 offline records from one device in a shift without any connectivity triggers anomaly review queue.
+Contractor-device check-ins (shared phone): require supervisor PIN confirmation per worker check-in.
+#### FR-45: Offline profile and wage view
+Worker can view their profile, ID card, attendance history, and wage estimates offline. Data is cached on-device and refreshed when connectivity is available. Realizes UJ-3.
+Consequences (testable):
+Offline-accessible data is marked with a "last updated" timestamp.
+Critical updates (blacklist, benefit status) are downloaded on next sync.
+5.17 Multi-Contractor Site Orchestration
+Description: A single site may have multiple contractors supplying workers. The platform orchestrates attendance, wage computation, and compliance across all contractors at a site, presenting a unified view to the principal employer.
+Functional Requirements:
+#### FR-46: Contractor assignment and access control
+Principal employer assigns one or more contractors to a site. Each contractor has a defined scope (skill grades they supply, max worker count). Contractors can only see and manage their own workers; principal employer sees all. Realizes UJ-1.
+Consequences (testable):
+Worker data is siloed by contractor — no cross-contractor visibility.
+Principal employer has read access to all workers on their site.
+Contractor count per site is unlimited.
+#### FR-47: Site-level wage and compliance template
+Principal employer sets site-level parameters: minimum wage floor (or defers to statutory), overtime rate, applicable deductions, working hours, and any site-specific rules. These apply to all contractors at the site unless overridden by a CBA. Realizes UJ-1.
+Consequences (testable):
+Site template overrides contractor default where conflicts exist.
+Template changes apply prospectively, not retrospectively.
+5.18 Rules & Validations Framework
+All rules in the platform follow a consistent IF/AND/THEN/SO/AND THEN/ELSE structure. Engineering MUST implement each rule per this specification; deviations require documented exception.
+R-01: Overtime threshold
+IF actual_hours > daily_threshold
+AND site_type IS NOT NULL
+AND worker_has_active_shift == true
+WHAT: Overtime-eligible hours detected beyond statutory daily limit
+WHERE: Per worker, per shift — site_type in Site record determines threshold (Factories Act 9h, BOCW Act 8h)
+WHEN: At shift end — check-out event triggers actual-vs-threshold comparison
+WHY: Factories Act §51/§54, BOCW Act §28; prevents exploitation beyond statutory daily limit
+THEN:
+    SO (PRIMARY):
+        - compute overtime_hours = actual_hours - daily_threshold
+        - compute overtime_pay = overtime_hours × agreed_rate × overtime_multiplier (1.5× or 2× per industry/state)
+        - append overtime_pay to gross wages in WageRunLine
+    AND THEN:
+        SECONDARY:
+            - send approval notification to supervisor (in-app + SMS) — SLA: 24h to approve/reject
+            - log overtime entry in Shift record with computed duration and multiplier source
+        AND THEN:
+            TERTIARY:
+                - increment contractor overtime_count for compliance score (FR-38)
+                - if overtime_count > 5 consecutive days → amber flag on contractor dashboard
+                - push overtime trend to analytics pipeline (FR-39)
+ELSE:
+    - regular pay only; no overtime computation
+    - no supervisor notification triggered
+    - overtime_count reset if previous day had no overtime
+MITIGATION:
+    - unapproved overtime auto-approved after 24h (supervisor SLA expires)
+    - auto-approved overtime logged with flag: "auto-approved — SLA expired"
+    - repeated overtime without approval (>5 consecutive days) flags contractor compliance score
+    - worker always sees overtime hours and rate in payslip regardless of approval status
+SOLUTION:
+    FR-6 — Shift Service computes actual_hours; Payroll Engine computes overtime_pay
+    Site.applicable_act read at check-out to select threshold
+    Approval workflow in Shift Service with 24h SLA cron timer
+    Overtime multiplier from Config Service (industry × state lookup)
+R-02: Weekly cap
+IF projected_cumulative_hours_in_168h_window > 48
+AND shift_status == "scheduled"
+AND worker_status != "blacklisted"
+WHAT: Weekly 48-hour cap would be exceeded by new shift assignment
+WHERE: Per worker, all sites, all contractors — cross-site aggregate via WorkerContractorLink
+WHEN: At each new shift assignment — before schedule is confirmed; projected check includes confirmed + in-progress shifts
+WHY: Factories Act §51; cumulative fatigue — no worker shall work >48h in any 7-day rolling window
+THEN:
+    SO (PRIMARY):
+        - REJECT new shift assignment
+        - return error: "Weekly cap reached. Next eligible at: [168h window expiry timestamp]"
+        - offer exception workflow if requester has P1 scope
+    AND THEN:
+        SECONDARY:
+            - log rejection attempt with: requester_id, proposed_shift_details, computed_projected_hours, timestamp
+            - if exception workflow triggered: log P1 override reason + compensatory plan
+            - notify worker via SMS if exception granted (worker sees updated schedule)
+        AND THEN:
+            TERTIARY:
+                - if >3 exceptions per worker/month → auto-notify P4
+                - push weekly cap compliance rate to analytics (FR-39)
+                - if exception denied → increment contractor scheduling_errors counter
+ELSE:
+    - shift assignment proceeds normally
+    - hours remain tracked in rolling 168h window
+    - no notification
+MITIGATION:
+    - exception overrides logged in immutable audit trail with reason, grantor_id, timestamp
+    - >3 exceptions per worker/month → auto-flagged to P4 (Labour Inspector) on compliance dashboard
+    - system prevents ANY check-in if projected cap would be exceeded at check-in time (no override at check-in, only at assignment)
+    - principal employer exception is the only override path; contractor cannot self-authorise
+SOLUTION:
+    FR-7 — Cumulative Tracking Service: repository query shifts where worker_uid = X AND date > now - 168h
+    Pre-condition of shift assignment endpoint in Shift Service
+    Rolling window: server_time minus 168h (not calendar-week — prevents end-of-week gaming)
+    Exception workflow: P1 scope check → reason input → compensatory plan → audit log
+R-03: Daily rest
+IF elapsed_time_since_last_checkout < 11h
+AND check_in_method IN ("app_face", "app_qr", "nfc")
+AND site_type == worker_last_site_type  (cross-site same-type check)
+WHAT: Minimum 11-hour rest period between consecutive shifts not met
+WHERE: Per worker, all sites — last check-out queried across all sites via WorkerContractorLink
+WHEN: At every check-in attempt — validated before attendance record is created
+WHY: Factories Act §54; ensures minimum 11-hour recovery time between consecutive shifts
+THEN:
+    SO (PRIMARY):
+        - REJECT check-in
+        - return: "Rest period not completed. Next eligible at: [last_checkout + 11h]"
+        - no override possible at check-in level
+    AND THEN:
+        SECONDARY:
+            - log rejected check-in attempt with: device_id, attempted_time, last_checkout_time, computed_elapsed
+            - no SMS notification (prevents worker confusion — only in-app message)
+            - if 3 consecutive rejections → notify supervisor via SMS
+        AND THEN:
+            TERTIARY:
+                - increment worker daily_rest_violation_count for compliance analytics
+                - if site has >3 emergency overrides/month → flag for P4 notification
+                - push to attendance integrity dashboard (FR-37)
+ELSE:
+    - check-in proceeds normally
+    - attendance record created with standard flow
+MITIGATION:
+    - supervisor CANNOT override at check-in level — only exception path is documented emergency with P1 approval (logged in audit trail)
+    - >3 emergency overrides per site/month → auto-flag site for P4 (Labour Inspector) notification
+    - emergency override requires: worker consent + P1 approval reason + expected recovery plan
+    - IVR check-in bypasses this check (worker on basic phone cannot control shift timing)
+SOLUTION:
+    FR-7 — Attendance Service validates at check-in endpoint before record creation
+    Queries last check-out via Shift Repository (all sites, all contractors)
+    IVR check-in excluded from rest-period validation (FR-43)
+R-04: Rest breaks
+IF shift_duration ≥ 5h
+AND scheduled_break == null OR scheduled_break < 30min_per_5h_block
+AND waiver_status != "consented"
+WHAT: Statutory rest break missing from shift or shorter than legal minimum
+WHERE: Per worker, per shift — checked at scheduling (prevention) and at check-out (detection)
+WHEN: At shift scheduling UI (prevention); at check-out event (detection)
+WHY: Factories Act §54, BOCW Act §28, Code on Wages §13 — no worker shall work >5 consecutive hours without ≥30min break
+THEN:
+    SO (PRIMARY):
+        - AT SCHEDULING: require break slot before schedule is confirmed; UI shows break as mandatory field
+        - AT CHECK-OUT: compare actual_break_taken to scheduled_break; if actual < scheduled → flag violation
+        - deduct break time from paid_hours (break ≠ work time for wage computation or overtime threshold)
+    AND THEN:
+        SECONDARY:
+            - log break_violation with: shift_id, scheduled_break_minutes, actual_break_minutes, difference
+            - if actual_break == 0 AND waiver not obtained → compliance violation flag on shift
+            - notify supervisor if violation detected at check-out
+        AND THEN:
+            TERTIARY:
+                - if site monthly break_violation_rate > 10% → amber compliance flag on dashboard
+                - push break compliance to analytics per site × contractor (FR-38)
+                - contractor break_violation_count added to compliance score penalty
+ELSE:
+    - break recorded normally
+    - time deducted from paid hours per scheduled break duration
+    - no violation logged
+MITIGATION:
+    - missed break flagged as Factories Act / BOCW Act violation in compliance register
+    - break waiver requires: worker consent (in-app tap) AND supervisor approval — both logged in audit trail
+    - waiver only permissible for shifts where break was offered but worker declined in writing (in-app consent screen)
+    - sites with >10% violation rate/month → amber compliance flag; >20% → red flag + P4 notification
+    - waiver is per-shift, not permanent; must be re-confirmed each time
+SOLUTION:
+    FR-6A — Break Enforcement Service in Attendance Module
+    Shift scheduling UI: break_minutes is required field when duration ≥5h
+    Check-out event: attendance_service triggers break comparison
+    Waiver flow: worker taps "Waive break" → consent screen (audio + icon) → supervisor approval → audit log entry
+R-05: Weekly rest day
+IF consecutive_days_worked ≥ 6
+AND new_shift_date NOT IN compensatory_rest_window
+AND site_type != "emergency_response" (not applicable for disaster relief)
+WHAT: Weekly rest day entitlement triggered — day 7 shift blocked
+WHERE: Per worker, all sites — distinct calendar dates with ≥1 shift in past 7 days
+WHEN: At shift assignment — day 6 completion triggers block on day 7; evaluated before schedule confirmation
+WHY: Factories Act §52, BOCW Act §30 — every worker entitled to 1 rest day per 7-day period
+THEN:
+    SO (PRIMARY):
+        - BLOCK day 7 shift assignment
+        - require compensatory rest day within ±3 days before override is accepted
+        - override path: supervisor selects compensatory date + logs reason + P1 approval if >2 overrides/month
+    AND THEN:
+        SECONDARY:
+            - log rest_day_override with: worker_id, compensatory_date, reason, approver_id
+            - notify worker: shift scheduled + compensatory rest day confirmed
+            - if override not submitted within 1h → auto-decline; shift assignment cancelled
+        AND THEN:
+            TERTIARY:
+                - if override granted → decrement contractor rest_day_compliance score
+                - if override denied or absent → increment compliance_violation counter (FR-38)
+                - push weekly rest compliance to P4 dashboard
+ELSE:
+    - shift assignment proceeds normally
+    - no rest day violation logged
+MITIGATION:
+    - absence of rest day within 24h → compliance violation flag on dashboard
+    - violation included in compliance score penalty (FR-38) — weighted higher than other violations
+    - weekly rest day is PAID under Code on Wages §17 — no wage deduction for rest day
+    - compensatory rest day must appear in schedule before override is accepted (not promised later)
+SOLUTION:
+    FR-7A — Weekly Rest Service: queries Shift table for distinct dates with shifts in 168h window
+    Runs as pre-condition of shift assignment in Shift Service
+    Compensatory rest validation: checks Shift table for conflicting assignment on proposed compensatory date
+    Payment flag: rest day auto-included in wage computation as paid day (FR-8)
+R-06: Spread of hours
+IF (check_out_time - first_check_in_time_on_day) > 10.5h
+AND check_out_method != "ivr" (IVR check-out has no spread enforcement — worker on basic phone)
+AND worker_has_multiple_sites_today == check via WorkerContractorLink
+WHAT: Spread of hours (first entry to last exit including breaks) exceeds statutory limit
+WHERE: Per worker, per calendar day — aggregated across all sites if worker moves between sites
+WHEN: At each check-out — elapsed time computed from day's first check-in to current check-out
+WHY: Factories Act §56 — spread of hours shall not exceed 10.5h (extendable to 12h with notice)
+THEN:
+    SO (PRIMARY):
+        - if spread > 10.5h AND ≤ 12h: fire alert — supervisor notified via in-app + SMS
+        - if spread > 12h: HARD BLOCK — check-out proceeds but further extension blocked; state inspector notification logged
+    AND THEN:
+        SECONDARY:
+            - log spread_event: worker_id, date, first_checkin, last_checkout, computed_spread, alert_level
+            - if hard block (12h): auto-generate inspector notification document
+            - notify supervisor if spread crosses threshold mid-shift
+        AND THEN:
+            TERTIARY:
+                - push spread data to daily attendance register export
+                - if site has >5 spread violations/month → amber flag on compliance dashboard
+                - track by contractor: spread_violation_rate added to compliance score
+ELSE:
+    - no alert; check-out proceeds normally
+    - spread recorded in attendance register for audit
+MITIGATION:
+    - 10.5h alert is advisory (supervisor can manage worker exit within reasonable time)
+    - 12h hard block requires inspector notification — logged in compliance register with auto-generated notice for P1 to file
+    - cross-site spread tracked via worker identity across ContractorLink records (same day, multiple sites)
+    - IVR check-out excluded (basic phone user cannot control shift end)
+SOLUTION:
+    FR-7B — Spread Calculator: part of Attendance Service, invoked at check-out
+    Queries day's first check-in (any site) via Shift Repository at each check-out event
+    Spread data included in daily attendance register export (PDF + CSV)
+    Inspector notification: compliance service generates Form XXVI-style notice (state-specific)
+R-07: Minimum wage floor
+IF (agreed_rate × hours) < statutory_floor(state, grade, industry, zone)
+AND worker_status != "trainee" (trainee rates handled separately under Apprentices Act)
+AND site_type NOT IN ("vocational_training", "government_scheme")
+WHAT: Attempt to pay below statutory minimum wage — HARD REJECT
+WHERE: All workers, all states — rate table per State × Skill grade (Unskilled/Semi/Skilled/Highly Skilled) × Industry × Zone
+WHEN: At wage computation — BEFORE deductions; applied to gross wage as a floor, not as a post-hoc check
+WHY: Code on Wages 2019 §6 — non-negotiable, NO OVERRIDE PERMITTED at any level
+THEN:
+    SO (PRIMARY):
+        - REJECT the below-floor rate at wage computation
+        - REPLACE with floor: applied_wage = statutory_floor(state, grade, industry, zone)
+        - LOG contractor attempt as "minimum wage violation attempt" — visible to P1 and P4
+        - SET payslip source label: "Minimum wage (State X, Skilled, Zone A): ₹XXX/day — Rate applied: ₹XXX/day (floor)"
+    AND THEN:
+        SECONDARY:
+            - notify P1 compliance dashboard: "Contractor [name] attempted below-floor rate for worker [name]"
+            - if >3 attempts/quarter from same contractor → auto-notify P4
+            - log attempt with: contractor_id, worker_id, attempted_rate, floor_rate, timestamp, site_id
+        AND THEN:
+            TERTIARY:
+                - increment contractor minimum_wage_violation_attempts counter
+                - if counter > 3 per quarter → red flag on contractor trust score
+                - push to regulatory analytics pipeline (P6 future use)
+ELSE:
+    - contractor rate or CBA rate or floor rate applies: applied_wage = max(contractor_rate, CBA_rate, floor)
+    - payslip shows applied wage with source label
+MITIGATION:
+    - NO OVERRIDE — system hard-rejects any payroll run containing below-floor wages. Payroll run cannot be submitted for approval until resolved
+    - attempt visible to P1 (Principal Employer) and P4 (Labour Inspector) on compliance dashboard in real time
+    - repeated violations (>3/quarter) → P4 auto-notification with evidence bundle
+    - worker always sees floor vs actual comparison in payslip (transparency as enforcement)
+SOLUTION:
+    FR-8A — Minimum Wage Service: standalone rules engine with state×grade×industry×zone table
+    Called by FR-8 Wage Engine before gross wage finalisation — not after
+    Table updated centrally on state revision; effective_date tracked; change auto-propagates to all sites
+    Algorithm: `applied_wage = max(statutory_floor, contractor_rate, CBA_rate)`
+    Floor table schema: (state, skill_grade, industry, zone, basic_wage, vda, effective_from, effective_to)
+R-08: EPF formula
+IF worker_is_epf_eligible == true
+AND (gross_monthly_wages ≤ 15000 OR worker_opted_in == true)
+AND worker_age < 58 (EPS eligibility ceases at 58)
+WHAT: EPF contribution computation per statutory account split
+WHERE: All EPF-eligible workers — per wage run, per pay cycle
+WHEN: At every wage run — computed per worker before disbursement
+WHY: EPF Act 1952; EPS Scheme 1995; EDLI Scheme 1976
+THEN:
+    SO (PRIMARY):
+        - employee_contribution = basic_wages × 12% → EPF account
+        - employer_epf = basic_wages × 3.67% → EPF account
+        - employer_eps = basic_wages × 8.33% → EPS account (subject to ₹1,250/mo wage ceiling for EPS)
+        - employer_admin_epf = basic_wages × 0.50% → EPF admin charges
+        - employer_admin_edli = basic_wages × 0.50% → EDLI admin charges
+        - total_employer_outgo = 3.67% + 8.33% + 0.50% + 0.50% = 13% of basic_wages
+    AND THEN:
+        SECONDARY:
+            - validate: employee_12% == employer_3.67% + employer_8.33% (same basic_wage base)
+            - if validation fails → BLOCK wage run; return error with mismatch details
+            - log each contribution line in WageRunLine with account code
+        AND THEN:
+            TERTIARY:
+                - push aggregate EPF data to compliance dashboard (total contributions this month, year-to-date)
+                - if monthly aggregate differs from previous month by >20% → flag for P1 review
+                - generate ECR-ready data for FR-14
+ELSE:
+    - no EPF deduction
+    - worker flagged as "non-EPF" in compliance register with reason code (wage >15K + opted-out, or age ≥58)
+    - EPS not applicable for workers aged 58+ (only EPF)
+MITIGATION:
+    - mismatch in contribution totals (employee 12% != employer_3.67% + employer_8.33%) blocks wage run approval — no manual override
+    - each account tracked separately in WageRunLine (epf_employee, eps_employer, epf_employer columns)
+    - admin charges are separate line items, not part of the 12% employer contribution
+    - EPS wage ceiling (₹1,250/mo as of 2024) tracked as config variable — excess basic beyond ceiling goes to EPF, not EPS
+SOLUTION:
+    FR-9 — Deduction Engine with per-account split logic
+    Validation: `employee_12pct == employer_3.67pct + employer_8.33pct` at same basic_wage base
+    Admin charges computed as separate line items (not part of contribution validation)
+    EPS ceiling config variable: EPS_WAGE_CEILING (current: ₹15,000/mo basic → ₹1,250 EPS contribution)
+R-09: ESI eligibility
+IF gross_monthly_wages > ESIC_WAGE_CEILING
+AND worker_esi_status != "voluntarily_covered" (voluntary coverage above ceiling is state-specific)
+WHAT: Worker's wages exceed ESI eligibility threshold
+WHERE: Per worker — threshold read from centrally managed config variable ESIC_WAGE_CEILING
+WHEN: At each wage run — per worker per month; re-evaluated every cycle
+WHY: ESI Act 1948 §2(9) — wage ceiling defines eligibility; contributions mandatory below ceiling
+THEN:
+    SO (PRIMARY):
+        - SKIP ESI deduction for this pay cycle
+        - worker remains in ESI registry (eligible if wages drop below ceiling next cycle)
+        - no manual ESI addition possible
+    AND THEN:
+        SECONDARY:
+            - log: worker_id, gross_monthly_wages, ESIC_WAGE_CEILING, action="skipped", reason="wage_exceeds_ceiling"
+            - if wage drops below ceiling next cycle → ESI deduction auto-resumes without re-enrollment
+        AND THEN:
+            TERTIARY:
+                - track ESI coverage gaps per worker (cumulative months without ESI)
+                - if gap > 6 months → flag for P1 compliance dashboard (worker may need re-registration)
+ELSE:
+    - employee_esi = gross_wages × 0.75%
+    - employer_esi = gross_wages × 3.25%
+    - both recorded in WageRunLine
+MITIGATION:
+    - no manual override possible — threshold is centrally managed; all sites get update simultaneously
+    - ESIC_WAGE_CEILING updated by platform admin on government gazette notification
+    - change propagates to all sites automatically on effective_date (Config Service publish/subscribe)
+    - history maintained in Config Service audit log with effective_from / effective_to per change
+SOLUTION:
+    FR-9 — ESI Module reads ESIC_WAGE_CEILING from central Config Service
+    Current default: ₹21,000/month (per ESIC notification, effective 2017)
+    Algorithm: `if gross_monthly_wages <= ESIC_WAGE_CEILING then compute_esi() else skip`
+    Re-evaluates every wage run (variable wages may cross threshold mid-year)
+R-10: TDS 192
+IF projected_annual_income > exemption_limit
+AND wage_type IN ("daily", "monthly", "piece_rate")
+AND worker_has_pan == true (PAN mandatory for TDS; else deduct at higher rate under §206AA)
+WHAT: Worker's projected annual income exceeds TDS exemption threshold — TDS must be deducted
+WHERE: Workers whose annualised wages exceed threshold (₹2.5L old regime / ₹3L new regime)
+WHEN: Monthly — at each wage run; projection re-evaluated every cycle (variable wages may cross threshold mid-year)
+WHY: Income Tax Act 1961 §192 — employer must deduct tax at source on salary payments
+THEN:
+    SO (PRIMARY):
+        - compute tds_amount = monthly_gross × applicable_income_tax_slab_rate
+        - deduct from net pay
+        - deposit to government via quarterly Form 24Q (by 7th of following month per IT rules)
+        - issue Form 16 by 31st May annually
+    AND THEN:
+        SECONDARY:
+            - if PAN missing → deduct at 20% (§206AA higher rate) AND flag to P2 for PAN collection
+            - log each deduction with: worker_id, projected_annual, exemption_limit, slab_rate, tds_amount
+            - notify worker via SMS: monthly payslip includes TDS line item
+        AND THEN:
+            TERTIARY:
+                - year-to-date TDS tracked per worker; reconciled at Form 16 generation
+                - if year-end shortfall detected → corrective deduction in March payroll with worker notification
+                - push aggregate TDS to P1 quarterly filing dashboard
+ELSE:
+    - no TDS deducted
+    - system tracks cumulative monthly gross for threshold crossing detection
+MITIGATION:
+    - short-deduction flagged at year-end reconciliation (Form 16 generation time)
+    - corrective deduction auto-applied in March payroll if shortfall detected
+    - annualisation formula: projected_annual = (monthly_gross × months_elapsed) + (monthly_gross × remaining_months)
+    - if PAN not provided → deduct at 20% under §206AA; flag to P2 monthly until PAN collected
+    - new regime / old regime selection stored per worker (configurable at onboarding)
+SOLUTION:
+    FR-15 — TDS 192 Engine: part of FR-9 Deduction Engine
+    Reads exemption_limit and slab_rates from Config Service
+    Algorithm: `projected_annual = monthly_gross × 12; if projected_annual > exemption_limit then apply_slab(projected_annual) else skip`
+    PAN validation at onboarding (FR-1); §206AA rate applied if PAN missing
+R-11: TDS 194C
+IF (single_payment_amount > 30000) OR (cumulative_fy_payments > 100000)
+AND payee_type == "labour_contractor"
+AND payment_nature IN ("contract_labour", "manpower_supply", "works_contract")
+WHAT: Contractor payment exceeds TDS threshold — TDS on invoice, NOT on worker wages
+WHERE: Principal employer (P1) → Labour Contractor (P2) payments
+WHEN: At contractor invoice settlement — cumulative tracked per contractor per financial year
+WHY: Income Tax Act 1961 §194C — TDS on contract payments; separate from salary TDS
+THEN:
+    SO (PRIMARY):
+        - deduct tds_amount = invoice_value × rate (1% for individual/HUF, 2% for others)
+        - deduct from contractor INVOICE amount (not from worker wages)
+        - deposit to government via quarterly Form 26Q
+        - issue Form 16A to contractor annually
+    AND THEN:
+        SECONDARY:
+            - if threshold just crossed on this invoice → apply TDS to full invoice value (not just excess)
+            - update cumulative_fy_payments counter for this contractor
+            - notify P1: invoice #X — TDS ₹Y deducted under 194C at Z%
+        AND THEN:
+            TERTIARY:
+                - if contractor has no PAN → deduct at 20% (§206AA) + flag to P1
+                - push aggregate TDS 194C to P1 quarterly filing dashboard
+                - year-end reconciliation: Form 16A auto-generated for each contractor
+ELSE:
+    - no TDS on this payment
+    - invoice settled in full
+MITIGATION:
+    - failure to deduct = disallowed expense under IT Act §40(a)(ia) — system warns at invoice approval
+    - cumulative tracking resets at FY boundary (April 1)
+    - if PAN not provided → 20% deduction under §206AA; P1 notified to collect PAN
+    - invoice approval blocked if TDS threshold crossed but no deduction applied
+SOLUTION:
+    FR-15A — TDS 194C Service: in Accounts Payable module, NOT in Payroll
+    Tracks cumulative_payments_per_contractor_per_FY in Invoice Service
+    Threshold check at invoice approval: `if single_payment > 30000 OR cumulative > 100000 then apply_tds(rate)`
+    Contractor type (individual/HUF/other) read from Contractor.pan_record
+R-12: GST RCM
+IF invoice_category == "manpower_supply"
+AND payer_type == "principal_employer"
+AND contractor_gst_status == "registered"
+WHAT: GST Reverse Charge on manpower supply services — P1 is liable, not contractor
+WHERE: Principal employer receiving manpower supply from contractor under RCM
+WHEN: Per contractor invoice — at invoice reconciliation; before payment is released
+WHY: GST Act 2017 Notification No. 13/2017 — RCM on manpower supply services; recipient liable
+THEN:
+    SO (PRIMARY):
+        - compute gst_rcm_amount = invoice_value × 18%
+        - generate GSTR-3B ready entry: RCM liability under Table 3.3(d)
+        - P1 must pay to government by 20th of following month
+        - track ITC eligibility: if P1 is registered and supplying taxable services → claim ITC in GSTR-3B
+    AND THEN:
+        SECONDARY:
+            - create RCM invoice line item (separate from contractor invoice)
+            - if contractor unregistered → no RCM (supply from unregistered → P1 liable under reverse charge at 5%? — verify per current rate notification)
+            - notify P1: "GST RCM: ₹X payable by 20th [month]"
+            - update contractor invoice with RCM flag for audit trail
+        AND THEN:
+            TERTIARY:
+                - push to P1 GST filing dashboard: monthly RCM liability, ITC claimed, payment status
+                - if unreconciled RCM entries > 3 months → red flag on compliance dashboard
+                - track by contractor: gst_rcm_compliance_rate
+ELSE:
+    - standard GST treatment (forward charge — contractor bills GST)
+    - no RCM entry generated
+MITIGATION:
+    - RCM liability auto-populated in GSTR-3B draft — P1 notified to pay before 20th of following month (in-app + SMS)
+    - failure to remit RCM GST = interest (18% p.a.) + penalty (100% of tax) under GST Act 2017 §50
+    - system flags unreconciled RCM entries older than 3 months
+    - invoice payment to contractor is BLOCKED if RCM entry not generated (prevention, not detection)
+SOLUTION:
+    FR-15B — GST RCM Service: in Invoice Reconciliation module (Accounts Payable)
+    All contractor invoices with category "manpower_supply" flagged as RCM-eligible by default
+    Generates GSTR-1 / GSTR-3B ready entries for P1's GST filing
+    Contractor GSTIN validation at onboarding (FR-1); unregistered flagged separately
+R-13: Payment timing
+IF wage_run_status == "approved"
+AND elapsed_calendar_days_since_approval > deadline(establishment_size)
+AND disbursement_status != "completed"
+WHAT: Statutory wage payment deadline approaching or missed
+WHERE: Per establishment — deadline function of establishment_worker_count from last filed return
+WHEN: Wage run approval event starts SLA timer; checked daily by SLA cron at 00:00 IST
+WHY: Code on Wages 2019 §17 — wages must be paid within: Day 7 (<1K workers), Day 10 (≥1K), Day 2 (daily wage)
+THEN:
+    SO (PRIMARY):
+        - if elapsed = Day 5 (or Day 8 for ≥1K): send escalation alert to P1 and P2 (in-app + SMS)
+        - if elapsed = Day 7 (or Day 10): raise compliance violation flag on P1 dashboard
+        - if P4 notification configured: auto-send violation report to P4 portal
+        - record late_disbursement_days against contractor compliance score
+    AND THEN:
+        SECONDARY:
+            - log payment_sla_event: wagerun_id, establishment_size, deadline, elapsed_days, action_taken
+            - if violation raised → notify worker via SMS: "Your wages for [period] are delayed. Expected: [date]"
+            - if 3 consecutive wage runs delayed → auto-escalate to P6 (Regulatory Body)
+        AND THEN:
+            TERTIARY:
+                - increment contractor payment_timing_violation_count
+                - push to P6 regulatory analytics pipeline
+                - if establishment has >5 violations in 12 months → amber flag on public compliance register
+ELSE:
+    - payment made within SLA
+    - SLA timer reset on disbursement_completed event
+    - no escalation
+MITIGATION:
+    - compliance violation flag auto-raises on deadline day — NO manual suppression by P1 or P2
+    - late disbursement days tracked per wage run → contractor compliance score penalty (FR-38)
+    - repeated violations (>3/quarter) → P6 notification (Regulatory Body)
+    - worker always notified when payment is delayed (SMS) — no silent delay
+SOLUTION:
+    FR-10A — SLA Timer Service: part of Disbursement Module
+    Timer starts on wage_run.approved_at event (event bus)
+    Deadline computed from PrincipalEmployer.worker_count (last filed return value)
+    Daily cron (00:00 IST) queries active SLA timers; alerts at 5/8, flags at 7/10
+    Daily wage timer: 2 calendar days (including weekends) from work date
+R-14: Audit log retention
+IF event_type IN ("financial", "compliance", "attendance", "consent", "rbac", "grievance", "shift")
+AND operation_type IN ("create", "update", "delete", "approve", "reject", "override")
+WHAT: Immutable audit log entry for all material data changes
+WHERE: All platform entities — WageRunLine, Shift, Attendance, Grievance, ConsentRecord, RBACAssignment, StatutoryFiling
+WHEN: At every qualifying write event — BEFORE response is returned to caller (synchronous)
+WHY: Companies Act / statutory labour record requirements — 7-year retention; evidentiary value requires immutability
+THEN:
+    SO (PRIMARY):
+        - compute entry_hash = hash( previous_entry_hash + server_timestamp + actor_id + action_type + before_state_json + after_state_json )
+        - write to append-only audit store: { entry_hash, previous_entry_hash, server_timestamp, sequence_id, actor_id, action_type, entity_type, entity_id, before_state, after_state, metadata }
+        - increment sequence_id (monotonic, per-shard)
+    AND THEN:
+        SECONDARY:
+            - if hash_chain_validation fails on write → REJECT operation; return DB_INTEGRITY_ERROR
+            - log audit write success/failure to operational monitoring
+            - trigger TTL policy: after 7 years → archive to cold storage (S3 Glacier / equivalent)
+        AND THEN:
+            TERTIARY:
+                - weekly hash-chain integrity check: verify every entry_hash == hash of previous_entry_hash + stored fields
+                - if breach detected → quarantine affected shard, trigger incident response, notify security team
+                - integrity report pushed to compliance dashboard (P6 read-only)
+ELSE:
+    - log skipped for non-material events: read operations, UI page impressions, search queries
+MITIGATION:
+    - altered log detected by periodic hash-chain verification (weekly cron — Audit Integrity Checker)
+    - integrity breach triggers: affected entries quarantined → root cause investigation → regulatory notification (timeline per DPDP Act)
+    - backup: hourly incremental, daily full — separate retention for audit store (7-year minimum)
+    - audit store on separate DB schema with no UPDATE/DELETE grants — even platform admin cannot modify
+    - sequence_id monotonic per shard — gaps indicate tampering
+SOLUTION:
+    Audit Service — writes to append-only audit store (separate DB instance, no UPDATE/DELETE privileges)
+    Entry schema: (id UUID PK, shard_id INT, sequence_id BIGINT, entry_hash VARCHAR(64), prev_hash VARCHAR(64), server_timestamp TIMESTAMPTZ, actor_id UUID, action_type VARCHAR(32), entity_type VARCHAR(32), entity_id UUID, before_state JSONB, after_state JSONB, metadata JSONB)
+    Hash-chain: SHA-256(prev_hash + timestamp + actor + action + before + after)
+    Retention: 7 years online → TTL archive to cold storage; permanent retention for worker records
+    Weekly cron: Audit Integrity Checker — reads chain sequentially, verifies each link
+R-15: Grievance SLA
+IF grievance_status IN ("submitted", "escalated")
+AND stage_deadline_elapsed == true
+AND stage != "labour_court" (court timelines are external, not platform-controlled)
+WHAT: Grievance escalation deadline missed — auto-escalate to next stage
+WHERE: All grievances — 4-stage escalation with independent SLA timers
+WHEN: Each stage timer starts when grievance enters stage; checked by SLA cron every 15 minutes
+WHY: Industrial Disputes Act 1947 §4, §10; Code on Industrial Relations 2020 §44 — conciliation mandatory before strike/lockout
+THEN:
+    SO (PRIMARY):
+        - auto-escalate grievance to next stage (no human intervention required)
+        - P2 (3d) → P1 (3d) → Union (3d) → P4 (7d) → Conciliation auto-scheduled
+        - create stage record: entry_timestamp, deadline_timestamp, escalation_timestamp, actor = "SYSTEM_ESCALATION"
+        - if conciliation stage → auto-generate Conciliation Notice to both parties + schedule conciliation slot
+    AND THEN:
+        SECONDARY:
+            - notify all parties via SMS: "Your grievance #[id] has been escalated to [next_stage]"
+            - notify incoming stage actor: "New grievance #[id] assigned. Response due: [deadline]"
+            - log escalation in grievance audit trail with immutable entry (R-14)
+        AND THEN:
+            TERTIARY:
+                - increment contractor grievance_escalation_rate (number of auto-escalations / total grievances)
+                - if conciliation fails → auto-generate arbitration referral document (FR-36A)
+                - push escalation metrics to compliance analytics (FR-38): avg resolution time, escalation rate per contractor
+ELSE:
+    - grievance resolved at current stage within deadline
+    - timer stopped; resolution stored
+MITIGATION:
+    - missed deadline CANNOT be manually suppressed — auto-escalation is hard-coded in SLA Service
+    - conciliation auto-scheduled when P1 stage expires without resolution (FR-36A)
+    - if conciliation fails: arbitration case file auto-generated from platform data (no manual assembly)
+    - worker receives SMS at every stage transition — no silent escalation
+    - arbitration referral document generated in <5 min from all platform data (attendance, wage, grievance thread)
+SOLUTION:
+    FR-36 — Escalation Engine: per-stage SLA timer; deadline config per stage read from Config Service
+    FR-36A — Conciliation Service: auto-generates Conciliation Notice on P1 stage expiry
+    SMS Service: worker_notify(grievance_id, escalation_stage, deadline)
+    Arbitration document generator: compiles grievance thread + attendance/wage evidence + conciliation notes → PDF case file
+R-16: Face recognition accuracy
+IF confidence_score < confidence_threshold (FRR ≤5%, FAR ≤0.1%)
+AND occlusion_detected == true (helmet, mask, shadows — ≥90% required)
+AND liveness_score < liveness_threshold (mandatory — prevents photo/video spoofing)
+WHAT: Face recognition confidence below acceptable threshold — fall back to QR
+WHERE: All face-based check-ins — worker device + contractor shared device
+WHEN: At every face recognition check-in (online and offline)
+WHY: Security + worker trust — false rejections block access, false acceptances enable fraud; liveness prevents spoofing
+THEN:
+    SO (PRIMARY):
+        - FALL BACK to QR code scan (worker scans site QR or shows QR for supervisor scan)
+        - worker is NEVER blocked by face failure — always a fallback path
+        - if liveness failed → REJECT check-in AND flag for fraud review (possible spoofing attempt)
+    AND THEN:
+        SECONDARY:
+            - log face_fallback_event: worker_id, device_id, confidence_score, fallback_reason, timestamp
+            - if liveness rejected → log fraud_alert: worker_id, device_id, site_id, escalation to security queue
+            - notify supervisor if >3 consecutive face failures from same device
+        AND THEN:
+            TERTIARY:
+                - track face_failure_rate per worker, per device, per site
+                - if worker face_failure_rate > 20% → flag for profile photo update
+                - if device face_failure_rate > 30% → flag device for calibration/review
+                - push face recognition accuracy metrics to vendor benchmark dashboard
+ELSE:
+    - check-in proceeds with face recognition
+    - confidence_score stored in attendance record for audit
+    - no fallback
+MITIGATION:
+    - liveness detection mandatory — prevents photo/video spoofing; cannot be disabled per site
+    - face SDK must be validated on 500+ Indian construction worker photos (diverse lighting, PPE, skin tones, angles) before v1 release
+    - vendor selection MUST include benchmark requirement with test dataset
+    - fallback to QR means worker is never blocked — but fraud risk is higher with QR (R-17 mitigates this)
+    - offline: match score stored with tamper-evident hash (R-17); server rejects if hash unverifiable
+SOLUTION:
+    FR-5 — Face Recognition SDK with configurable thresholds
+    QR fallback activated automatically when confidence < threshold (no manual toggle)
+    Offline: match score + device_hash stored with attendance record; verified on sync by R-17 validator
+    Threshold config: CONFIDENCE_THRESHOLD (default 80%), LIVENESS_THRESHOLD (default 0.9), FRR_MAX (5%), FAR_MAX (0.1%)
+R-17: Offline sync integrity
+IF clock_drift > 5min (device_time vs server_time at sync)
+OR gps_coordinates NOT IN site_geofence_polygon (if GPS captured)
+OR sequence_implausible == true (records suggest teleportation between distant sites)
+OR hash_unverifiable == true (tamper-evident hash of worker_id + timestamp mismatch)
+OR duplicate_detected == true (same worker + overlapping time window)
+WHAT: Offline attendance record fails integrity validation — REJECT
+WHERE: All offline attendance records from any device — worker phone, contractor shared device
+WHEN: At sync — every offline record validated server-side before acceptance into attendance store
+WHY: Prevents attendance fraud: buddy punching, GPS spoofing, retroactive check-in creation, device tampering
+THEN:
+    SO (PRIMARY):
+        - REJECT the offline record
+        - move to quarantine table for manual review
+        - do NOT include rejected hours in wage computation
+        - worker can re-check-in online (current connectivity session)
+    AND THEN:
+        SECONDARY:
+            - notify supervisor: "Offline check-in rejected for [worker] at [site] — reason: [validation failure]"
+            - log rejection_entry: worker_id, device_id, record_timestamp, failure_reason, raw_record JSON
+            - if >5 rejections from same device → reduce device trust score
+            - if >10 offline records from one device in a shift with zero connectivity → auto-trigger anomaly review queue
+        AND THEN:
+            TERTIARY:
+                - decrement device_trust_score for each rejection (score: 0-100, starts at 100)
+                - if device_trust_score < 50 → site-level anomaly flag on compliance dashboard
+                - push offline integrity metrics to audit analytics pipeline
+                - if contractor has >5% rejection rate per month → amber flag on contractor score
+ELSE:
+    - offline record accepted
+    - merged into attendance store with source = "offline_sync"
+    - hours counted toward wage computation
+MITIGATION:
+    - repeated violations (>5 from same device) → contractor device trust score reduced; affects all workers using that device
+    - >10 offline records from one device in a shift without any connectivity → anomaly review queue auto-triggered (possible fraud pattern)
+    - offline face-match with unverifiable hash → server rejects; incident logged for fraud investigation (linked to R-16)
+    - worker can always re-check-in online — no wage loss from rejected offline entry
+SOLUTION:
+    FR-44 — Offline Sync Service with Validator:
+    Validates sequentially:
+        1. clock_drift: `abs(device_timestamp - server_timestamp) <= 300s`
+        2. geo_fence: `ST_Within(device_gps_point, site_geofence_polygon)` — skipped if GPS not captured (IVR case)
+        3. sequence: `previous_checkout <= current_checkin <= current_checkout` — no overlap with existing records
+        4. hash: `sha256(worker_id + record_timestamp + secret) == stored_hash`
+        5. duplicates: no existing record for same worker_id with overlapping [checkin, checkout] range
+    All checks must pass — first failure short-circuits and REJECTS
+    Rejected records stored in quarantine table (schema matches attendance + rejection_reason + raw_payload JSON)
+    Manual review queue in P1/P4 dashboard
+R-18: DPDP consent
+IF data_type IN ("identity", "location", "wage", "health")
+AND (consent_status == "none" OR consent_status == "revoked" OR consent_purpose_mismatch == true)
+AND data_collection_channel IN ("app", "ivr", "sms", "whatsapp")
+WHAT: Missing, revoked, or mismatched consent for personal data processing — BLOCK collection
+WHERE: All workers, all data types — per purpose, per channel; captured at worker's language preference
+WHEN: At data collection entry point — BEFORE Aadhaar scan, face capture, GPS read, or wage data access
+WHY: DPDP Act 2023 §6 — consent is the lawful basis for all personal data processing; must be free, specific, informed, unambiguous, and revocable
+THEN:
+    SO (PRIMARY):
+        - BLOCK data collection for that specific purpose
+        - SHOW consent screen: audio narration + icon per purpose (no text-only) + language selector
+        - REQUIRE per-purpose consent (one checkbox per purpose, not one blanket checkbox)
+        - if consent_revoked → data for that purpose must be deleted within 30 calendar days (DPDP Act §6(5))
+    AND THEN:
+        SECONDARY:
+            - log consent_attempt: worker_id, data_type, channel, language, outcome (granted/denied/revoked), timestamp, version
+            - if revoked → queue deletion job (30-day SLA) → execute hard delete + log deletion_evidence
+            - if consent granted → record: consent_id, worker_id, data_type, granted_at, channel, language, consent_version, ip_address
+        AND THEN:
+            TERTIARY:
+                - track consent_grant_rate per data type per channel (analytics for UX optimisation)
+                - if consent_revocation_rate > 30% for a data type → flag for legal + product review
+                - push consent metrics to DPIA compliance dashboard (P6 read-only)
+                - annual consent audit: verify all active consents have valid records
+ELSE:
+    - consent verified: exists, unrevoked, purpose-matched, channel-appropriate
+    - data collection proceeds
+    - consent check is NOT cached for >24h — re-verified each session
+MITIGATION:
+    - "No" path must NOT block worker from ALL platform features — only the specific data type's dependent feature
+    - worker without GPS consent → uses IVR/QR check-in instead (geofence bypassed, location not collected)
+    - worker without identity consent → CANNOT be onboarded (Aadhaar is statutory requirement for worker registry under CL(R&A) Act)
+    - worker without wage consent → CAN receive wages but compliance reporting for that worker is limited
+    - worker can revoke consent at any time via app/IVR — revocation is immediate for future collection; existing data queued for 30-day deletion
+    - DPIA required before production deployment and after any material change in data processing
+    - breach notification: affected data subjects informed within 72 hours per DPDP Act §8(6)
+SOLUTION:
+    FR-0A — Consent Service: standalone module with immutable audit trail (linked to R-14)
+    Called by all data collection entry points: onboarding (FR-1), attendance (FR-5), wage (FR-8), health (FR-25)
+    Consent UI: audio narration per purpose (10 Indian languages), icon per purpose, single-tap confirm per purpose
+    Consent record schema: (consent_id UUID PK, worker_id UUID FK, data_type VARCHAR(32), purpose VARCHAR(64), granted BOOLEAN, granted_at TIMESTAMPTZ, revoked_at TIMESTAMPTZ?, channel VARCHAR(16), language VARCHAR(8), consent_version VARCHAR(16), device_fingerprint VARCHAR(64), ip_address INET)
+    Deletion job: daily cron queries revoked consents where revoked_at < now() - 30d → hard delete + evidence log
+    Owner: Legal + UX. Legal review required before design freeze.
+6. Cross-Cutting NFRs
+6.1 Performance
+Worker app cold start: ≤3 seconds on an entry-level Android device (2GB RAM, Android 10 Go).
+Attendance check-in: ≤3 seconds on 4G, ≤5 seconds on 3G.
+Dashboard load for 10,000 worker site: ≤5 seconds.
+API response time (p95): ≤500ms for read, ≤2s for write operations.
+Supports 100,000 concurrent users at launch, scaling to 1M within 12 months.
+6.2 Security
+All data in transit encrypted via TLS 1.3. All data at rest encrypted via AES-256.
+Worker PII (Aadhaar, bank details, address) encrypted at field level — platform staff cannot read without audit-trailed access.
+Contractor and employer credentials stored in a hardware-backed vault (or equivalent encrypted store).
+API authentication via OAuth 2.0 with refresh tokens. Worker app uses device-bound tokens.
+Role-based access control (RBAC) with minimum 6 roles: worker, contractor, principal employer, union rep, labour inspector, system admin.
+6.3 Reliability and Availability
+Platform uptime SLA: 99.5% (excluding scheduled maintenance, notified 72 hours in advance).
+Critical worker actions (check-in, wage view, ID card view) must function offline.
+Data backup: hourly incremental, daily full backup. RPO: 1 hour. RTO: 4 hours.
+Disaster recovery: multi-region deployment with auto-failover within 15 minutes.
+6.4 Offline Capability
+All worker-facing features must work with zero connectivity for up to 7 days.
+Queue size: minimum 1,000 records per device before sync pressure applies.
+Conflict resolution: server timestamp wins. Worker notified of any server-side corrections on next sync.
+6.5 Compliance and Audit
+Every financial and compliance event is logged with immutable audit trail: who performed what action, when, from which device, with what input/output.
+Audit logs retained for 7 years (statutory requirement).
+P6 access to audit logs is read-only with full drill-down to individual worker records.
+6.6 Internationalization
+Worker app supports: Hindi, English, Tamil, Telugu, Kannada, Malayalam, Marathi, Gujarati, Bengali, Odia — voice and text.
+Contractor app supports: same languages initially; English-only acceptable for v1 if voice support is deferred.
+All currency displays in INR with Indian number formatting (1,23,456).
+7. Constraints and Guardrails
+7.1 Regulatory
+EPFO ECR submission requires employer-specific digital signatures (DSC). Platform must integrate with DSC middleware or provide an assisted filing path where platform signs on employer's behalf under a limited power of attorney.
+ESIC portal integration requires employer registration code per establishment. Platform cannot bypass registration — must guide employer through registration first.
+TDS deduction requires the platform to be registered as a Tax Deductor (if filing on behalf) — model as assisted filing with employer's own TAN.
+Aadhaar authentication must comply with UIDAI's Authentication Licensing Agreement and usage guidelines.
+Worker data storage must comply with the Digital Personal Data Protection Act, 2023 — consent management, data minimization, purpose limitation, and right to erasure.
+7.2 Platform
+Mobile-first: worker app targets Android 10+ (Go edition supported). iOS not required for v1.
+App size: ≤50MB for the worker app (critical for low-storage devices).
+Bandwidth: core API calls should be ≤50KB payload. Image uploads compressed client-side.
+USSD/SMS fallback: all IVR actions should also be available via USSD where telco supports.
+7.3 Privacy and Safety
+Anonymous grievance filing: worker identity is hidden from P2 (contractor) but visible to P6. Platform must ensure no side-channel leaks.
+Location data: GPS is captured only during check-in and transportation trips. No background location tracking.
+Aadhaar data: used only for identity verification. Not stored beyond UIDAI-mandated retention period. Stored hash for de-duplication only.
+8. Non-Goals (Explicit)
+This platform is not a full-suite HRMS — core HRIS (org chart, performance reviews, L&D, recruiting, succession planning) are out of scope for v1.
+This platform is not a job marketplace — pre-hire matching and candidate sourcing are out of scope. Workers must already be engaged by a contractor.
+This platform is not a payment aggregator — it generates disbursement instructions to partner payment gateways, it does not hold or process payments itself.
+This platform is not a learning management system — skill development content is not hosted in-platform; skill verification references external certifications.
+Not for all sectors in v1 — v1 targets construction and organized manufacturing only. Logistics, hospitality, retail, security services, agriculture, and mining are deferred to Phase 2 and Phase 3.
+[NON-GOAL for MVP]: AI-based shift allocation and demand forecasting (FR-39, FR-40) — deferred to v2. MVP uses manual shift assignment (FR-6).
+[NON-GOAL for MVP]: FR-37 / FR-38 (analytics): Partial MVP scope. v1 includes ONLY these four reports:
+Attendance summary — per worker / per site / date range, exportable as CSV (UTF-8, YYYY-MM-DD, INR 2dp)
+Wage register — per pay cycle, per contractor, PDF + CSV
+EPFO reconciliation view — workers on platform vs ECR, wages paid vs declared (FR-19, already in MVP scope)
+Compliance flag list — open flags by site, by statute, with status (open/resolved/escalated)
+Everything else in FR-37/38 (dashboards, drill-downs, scorecards, custom report builder, demand forecasting) → v2.
+[NON-GOAL for MVP]: iOS worker app — Android + IVR + SMS covers the target device demographic.
+9. MVP Scope
+Beachhead segments: Construction and organized manufacturing only. All sales, onboarding, compliance workflows, and product design target these two sectors first. Logistics, hospitality, retail, security services, agriculture, and mining deferred to Phase 2+.
+9.1 In Scope (v1)
+DPDP-compliant consent capture (FR-0A)
+Worker onboarding with Aadhaar verification and fallback (FR-1, FR-1A, FR-2, FR-3, FR-4)
+Multi-modal attendance with rest break and weekly rest enforcement (FR-5, FR-6, FR-6A, FR-7, FR-7A, FR-7B)
+Minimum wage floor enforcement (FR-8A)
+Basic wage computation with statutory deduction engine (FR-8, FR-9, FR-10, FR-10A)
+Worker ID card with ₹2,000 accident benefit (FR-11, FR-12)
+EPFO ECR generation and submission (FR-14, FR-17)
+ESIC contribution filing (FR-18)
+TDS 192 computation and Form 16 (FR-15)
+TDS 194C on contractor payments (FR-15A)
+GST reverse charge on manpower supply (FR-15B)
+Professional tax and cess filing (FR-16)
+Compliance reconciliation dashboard (FR-19)
+Grievance submission and escalation with conciliation pathway (FR-35, FR-36, FR-36A)
+Incident and safety reporting (FR-32, FR-33, FR-34)
+Icon-driven UI + voice navigation for workers (FR-41, FR-42)
+Toll-free IVR for core actions (FR-43)
+Offline attendance capture with fraud prevention (FR-44, FR-45)
+Multi-contractor site orchestration (FR-46, FR-47)
+9.2 Out of Scope for MVP (v2+)
+Transportation management (FR-20, FR-21, FR-22) — v2
+Food provision management (FR-23, FR-24) — v2
+Health checkup scheduling and fit-to-work (FR-25, FR-26) — v2
+Advance and loan management (FR-27, FR-28) — v2 [ASSUMPTION: finance team will evaluate EWA regulatory implications before v2]
+Union and CBA management (FR-29, FR-30, FR-31) — v2
+AI-based demand forecasting and attrition prediction (FR-39, FR-40) — v3
+Full analytics dashboards (FR-37, FR-38) — basic reporting in v1, full dashboards v2
+Union-integrated grievance escalation (CBA-linked path in FR-36) — v2
+10. Pricing Tiers
+The platform uses a two-tier pricing model where the principal employer (P1) is the primary paying customer. Contractors (P2) onboarded through P1 receive a subsidised or free tier.
+Tier
+Price
+Features
+Target
+Standard (P1)
+₹75-100/worker/mo
+Worker ID card + full ₹2,000 accident cover + claim processing, deductions engine, compliance registers, assisted statutory filing, compliance reconciliation, analytics dashboards
+Principal employers in construction and manufacturing
+Contractor (P2)
+₹0-25/worker/mo
+Basic attendance (QR/face/IVR), wage computation, accident incident reporting (no cover), worker onboarding, site-level reports
+Contractors onboarded through P1 mandate
+Premium
+₹100/worker/mo (P1)
+Adds: union/CBA management, priority support, multi-site analytics, contractor compliance scorecards
+Large principal employers
+
+Revenue is collected from P1 (principal employer) per worker managed on their sites. P2 tier is subsidised by P1's platform fee — this aligns the economic flow (P1 has the compliance budget, P2 operates on thin margins) and drives adoption through employer mandate rather than contractor self-signup.
+[ASSUMPTION: P1 fee of ₹75-100/worker/month is acceptable to construction and manufacturing enterprises. At ₹500-800/day average wage, the fee represents ~0.3-0.5% of monthly wage cost — well within the 1-2% that enterprises typically budget for workforce management software and cheaper than compliance penalties.]
+[NOTE FOR PM: The P2 tier pricing (free vs ₹25) depends on whether P1 absorbs the full cost or passes a portion. Recommend free tier for first 12 months to accelerate contractor onboarding, then evaluate conversion. Define P2 tier limits: max workers per contractor account, basic reports only, no direct P1-level analytics. Confirm willingness-to-pay through customer interviews in construction and manufacturing segments before final pricing.]
+11. Success Metrics
+Primary
+SM-1: Compliance error reduction. Reduction in EPFO/ESIC/TDS filing errors for platform-managed workers vs. baseline. Baseline: Compliance Error Rate = number of rejected, incomplete, late, or corrected statutory filings divided by total statutory filings during the measurement period. Baseline measured over 3 months immediately preceding platform adoption. Target: ≥60% reduction within 6 months of implementation. Filing audit reports available for verification. Validates FR-9, FR-13 to FR-19.
+SM-2: P1/P2 account retention. Monthly active accounts (P1 + P2) with ≥80% of expected worker shifts logged in the past 30 days. Target: Net Revenue Retention ≥90% within 12 months of first paid account. Validates platform value to paying personas.
+Secondary
+SM-3: Workers onboarded. Cumulative verified worker profiles created. Target: 10,000 by end of Year 1; 50,000 by Year 2.
+SM-4: P1-to-contractor multiplier. Average number of contractors onboarded per P1 account. Target: ≥5 contractors per P1 account within 3 months of P1 activation; ≥20 per P1 account by end of Year 1.
+SM-5: Employers/contractors onboarded. Active accounts (P1 + P2) with at least one worker transaction in the past 30 days. Target: 50 P1 accounts by end of Year 1; 200 by Year 2.
+SM-6: Attendance integrity. % of check-ins that are geofence-verified vs. total. Target: >90% of check-ins through worker's own device with geofence match.
+SM-7: Grievance resolution rate. % of grievances resolved within escalation SLAs. Target: >85% resolved within first escalation window.
+Counter-metrics
+SM-C1: Platform cost as % of worker wage. Platform fee should not exceed 1% of average worker wage (target: ₹2.50/day platform fee on ₹500-800/day wage). Counter-balances revenue optimization against worker affordability.
+SM-C2: False-positive compliance flags. Compliance flags that are overturned on inspection. Target: <10% false positive rate. Counter-balances aggressive compliance scoring against operational burden.
+12. Open Questions
+EPFO/ESIC portal API stability. Government portals have documented instability and maintenance windows. What is the retry and fallback strategy if portal is down at month-end filing deadline?
+Worker Aadhaar consent. Under DPDP Act 2023, explicit consent is needed for Aadhaar-based identity verification. Is the "onboarding flow consent screen" sufficient, or is a separate consent document needed?
+EWA regulatory status. Earned-wage access is not explicitly regulated in India. If treated as a loan, the platform may need an NBFC license or partnership with one. Legal review needed before v2.
+DSC (Digital Signature Certificate) for EPFO filing. Does the platform hold employer-specific DSCs, or does each employer provide their own? What is the liability model for signature misuse?
+₹2,000 accident benefit — insurance partner. Is this self-funded (platform bears risk) or underwritten by a partner insurer? Self-funding is simpler for ≤10,000 workers; above that, partner insurance needed.
+Platform fee collection mechanism. Is the fee deducted from the contractor's payout to workers, billed separately, or collected via auto-pay? Fee deduction at source from contractor payment is operationally simplest but may raise TDS implications.
+13. Assumptions, Risks & Mitigations
+13.1 Assumptions
+A-1: §5.1 (FR-1) — Aadhaar verification will remain available for worker onboarding under UIDAI licensing. If UIDAI restricts third-party Aadhaar auth, fallback to government ID document scanning + face match (driver's license, voter ID, ration card).
+A-2: §5.2 (FR-6A, FR-7, FR-7A) — The 48-hour weekly cap, 11-hour daily rest, mandatory rest breaks, and weekly rest day will be enforced by the platform regardless of employer preference. In high-demand periods, employers may request override authority for specific constraints — this is a product decision not yet confirmed.
+A-3: §5.3 (FR-9) — All applicable statutory deductions can be computed automatically using published rules. In practice, some state-specific rules may require manual configuration or legal interpretation where regulations are ambiguous.
+A-4: §5.6 (FR-17, FR-18) — EPFO and ESIC portals do not expose stable documented APIs for third-party bulk submission. The platform uses an assisted filing model: generates filing-ready data, employer reviews and submits via portal, platform tracks and reconciles. API abstraction layer designed for future direct integration if portals evolve.
+A-5: §5.12 (FR-32) — Workers will report safety incidents when they occur. Under-reporting is common due to fear of retaliation. Anonymous incident reporting and non-retaliation policies are essential for data quality.
+A-6: §5.15 (FR-42) — Voice ASR accuracy of ≥85% is achievable for Indian languages in the construction/manufacturing context (noisy environment, dialect variation). If accuracy falls below threshold, fallback to icon-driven navigation + IVR.
+A-7: §10 (Pricing) — ₹75-100/worker/month is acceptable to contractors and principal employers. If price sensitivity is higher than expected, Standard tier may be reduced to ₹50 with fewer features.
+A-8: §9 (MVP) — The 38 FRs listed as MVP are buildable by a team of 10-12 engineers within 6-9 months. This assumes experienced mobile, backend, and compliance domain engineers.
+13.2 Risk Register
+Risk ID
+Risk
+Severity
+Source
+Mitigation
+R-01
+Worker reclassification — platform's operational design (geofence check-in, P1-controlled shift assignment, supervisor overtime approval) creates control vectors that could support employee reclassification under CL(R&A) Act
+Critical
+Compliance review CR-1
+Contractor-controlled workflows, audit trails, annual legal review (§13.3.1)
+R-02
+Government portal integration failure — EPFO/ESIC portals lack stable documented APIs for third-party bulk submission; browser-based with CAPTCHA, session timeouts, month-end outages
+Critical
+Compliance review CR-2
+Assisted filing model, API abstraction layer (§13.3.2)
+R-03
+DPDP Act compliance gaps — sensitive personal data (Aadhaar, biometrics, GPS, health records) requires DPIA, data fiduciary identification, and consent architecture for low-literacy users
+Critical
+Compliance review CR-3
+DPIA, consent architecture, breach response framework (§13.3.3)
+R-04
+Regulatory changes — state-level minimum wage revisions, EPFO/ESIC threshold changes, new labour codes implementation
+High
+Compliance review
+Quarterly compliance monitoring review process
+R-05
+Portal downtime during statutory filing — month-end EPFO/ESIC portal outages prevent on-time ECR/return submission
+High
+Compliance review
+Offline filing preparation, deferred submission contingency, diary system
+R-06
+Union adoption — trade unions may not adopt digital membership management
+Medium
+§5.11
+Early union engagement, joint awareness programs, incentive-based onboarding
+R-07
+Inspector adoption — labour inspectors may continue traditional paper-based processes
+Medium
+§5.13
+Training workshops, simplified dashboards, pilot programs with regulatory bodies
+R-08
+Worker digital accessibility — segment of workers has limited smartphone access or digital literacy
+Medium
+§5.15
+IVR support, SMS workflows, assisted onboarding through employers and field agents
+
+13.3 Mitigation Strategies for Critical Risks
+#### 13.3.1 CR-01: Worker Reclassification Risk
+Mitigation Strategies
+Contractor remains the legal employer and owner of worker records.
+Worker assignment requests originate from the principal employer but require contractor approval.
+Overtime approval workflows support contractor approval authority.
+Attendance records are captured by the platform but validated by the contractor.
+Audit logs record which party made each employment-related decision.
+Platform terms explicitly state that the platform is a technology provider and not an employer.
+Annual labour law review of platform workflows.
+#### 13.3.2 CR-02: EPFO/ESIC Integration Risk
+Mitigation Strategies
+Shift product positioning from "direct filing" to "assisted filing."
+Generate filing-ready reports and statutory formats.
+Support employer review and approval before submission.
+Maintain filing audit trails and submission evidence.
+Design integration adapters so future government APIs can be adopted without major platform redesign.
+Provide month-end contingency workflows when government portals experience outages.
+#### 13.3.3 CR-03: DPDP Act Compliance Risk
+Mitigation Strategies
+Define Data Fiduciary and Data Processor responsibilities contractually.
+Conduct DPIA before production deployment and after major changes.
+Maintain consent records with language, timestamp, channel, and version.
+Provide multilingual and IVR-based consent capture for low-literacy workers.
+Implement encryption at rest and in transit.
+Establish breach notification and incident response procedures.
+Perform periodic privacy and access-control audits.
+14. Competitive Context
+The Indian competitive landscape reveals a clear segmentation — staffing companies that built software (BetterPlace — 25M+ profiles, $95.8M+ funding; TeamLease — $1.7B revenue; Quess Corp — $1.7B revenue), HRMS/payroll tools for the formal sector (Keka, greytHR, SalaryBox), compliance record-keepers (Groniva, Eilisys, Spectra Vision), and pre-hire marketplaces (Apna, WorkIndia). No existing platform has built a Workforce Compliance Graph — a connected network of principal employers, contractors, workers, compliance records, skill records, welfare records, grievances, and safety incidents that becomes more valuable as participation grows.
+The platform's defensible moat is not a single feature (attendance, payroll, or even portal integration) but the network effects of the Compliance Graph:
+Portable worker history — verified employment, skill, and compliance records that travel with the worker across contractors and employers.
+Contractor compliance reputation scores — trust ratings visible to principal employers, creating accountability.
+Multi-employer workforce records — a single worker's complete work history across all sites and employers.
+Digital labour identity — the worker ID card + accident benefit creates a persistent identity that is harder to replicate than any single software feature.
+These network effects are significantly harder to replicate than attendance tracking or payroll computation. BetterPlace (the closest analogue) is a staffing company that built software as an upsell — its core incentives (maximising staffing margins) conflict with building an open, portable Compliance Graph. This platform is purpose-built infrastructure for compliance orchestration, not a staffing business with a software layer.
+15. Market Sizing Summary
+Top-Down View
+Metric
+Value
+TAM (workers, construction + manufacturing beachhead)
+~75M (50M construction + 25M manufacturing)
+SAM (organized-sector workers in beachhead segments)
+~27M (15M organized construction + 12M organized manufacturing)
+Estimated P1 accounts in beachhead SAM
+~20,000 (5,000 large contractors/developers + 15,000 factories)
+
+Bottom-Up Build (5-year)
+Year
+P1 Accounts
+Avg Workers/P1
+Contractor Multiplier
+Total Workers
+ARR (₹75/mo)
+ARR (₹100/mo)
+Year 1
+15
+200
+5-20 contractors
+3,000-4,000
+₹2.7-3.6 Cr
+₹3.6-4.8 Cr
+Year 2
+60
+400
+8 contractors
+24,000
+₹21.6 Cr
+₹28.8 Cr
+Year 3
+200
+600
+10 contractors
+1,20,000
+₹108 Cr
+₹144 Cr
+Year 4
+500
+800
+12 contractors
+4,00,000
+₹360 Cr
+₹480 Cr
+Year 5
+1,000
+1,000
+15 contractors
+10,00,000
+₹900 Cr
+₹1,200 Cr
+
+Key assumptions: Each P1 brings 5-20 contractors through mandate. Construction and manufacturing only for first 3 years. Worker growth is a function of P1 account growth, not direct worker acquisition. Year 1 ARR is based on P1 fee only; contractor tier is free/subsidised.
+Funding Requirement
+Year 1 costs (engineering 12 FTEs × 9 months + product/design/compliance/legal/sales) are estimated at ₹4-6 Cr against ₹2.7-4.8 Cr ARR. The platform requires external seed funding of ₹6-10 Cr to achieve breakeven by mid-Year 2. Unit economics improve as P1 accounts mature: a P1 account at 200 workers × ₹75/worker/mo = ₹1.8L monthly revenue at marginal customer acquisition cost once the platform is proven in the beachhead.
+Revenue upside vectors (not included in base SOM): compliance transaction fees (₹10-20/transaction), worker-side EWA micro-fees, employer premium module upsells, and adjacent vertical expansion (logistics, hospitality, security, agriculture, mining in Phase 2/3).
+16. Go-To-Market Strategy
+Positioning
+> A workforce compliance orchestration platform for construction and manufacturing enterprises, enabling contractor governance, worker traceability, and assisted statutory compliance.
+Three-Phase GTM
+Phase 1 — Employer-Led Acquisition (Months 1-12)
+Target medium and large construction companies and manufacturing enterprises.
+Sell compliance risk reduction, workforce visibility, and audit readiness.
+P1 (Principal Employer) is the primary paying customer.
+Sales motion: B2B enterprise (procurement cycle, compliance officer as champion, demo as proof).
+Success metric: 15 P1 accounts live within 12 months.
+Phase 2 — Contractor Onboarding (Months 6-18)
+Contractors onboarded through P1 mandate — not direct sales.
+Contractor tier is free or subsidised (₹0-25/worker/mo) to remove adoption friction.
+Contractor gets: attendance tool, wage computation, basic reports.
+Success metric: ≥5 contractors active per P1 account within 3 months of P1 activation.
+Phase 3 — Worker Activation (Months 9-24)
+Workers activated through contractor onboarding — mobile app, IVR, SMS.
+Worker benefits: ID card + ₹2,000 accident benefit, wage transparency, grievance channel.
+Worker adoption driven by P1/P2 mandate + tangible benefits (not direct marketing).
+Success metric: ≥80% of workers at each P1 site active on platform.
+Land-and-Expand Strategy
+The platform does not acquire all three personas independently. P1 is the entry point. Once P1 adopts, contractors onboard through mandate. Workers activate through contractor onboarding. Each P1 account typically brings 5-20 contractors and hundreds of workers — creating a natural adoption cascade.
+Competitive Displacement
+From Excel/WhatsApp: Offer free data import and migration support. Template-based upload for existing worker lists and attendance records. Low switching cost from informal tools.
+From BetterPlace/SalaryBox/Smartstaff: Displacement through compliance depth — assisted filing, compliance reconciliation, worker ID card with accident benefit. Target P1 accounts that are dissatisfied with compliance gaps in their current staffing/HR tools.
+From Groniva/Eilisys: Platform replaces compliance record-keeping with operational compliance — not just registers but actual wage computation and filing.
+Sales Focus (Year 1)
+Geography: Top 5 construction/manufacturing states (Maharashtra, Tamil Nadu, Karnataka, Gujarat, Uttar Pradesh).
+Segment: Enterprises with 500+ contract workers and existing compliance pain.
+Channel: Direct sales + partnerships with industry associations (CIDC, CII construction committee, manufacturer associations).

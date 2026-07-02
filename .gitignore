@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Databases
+*.db
+*.sqlite
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Build & cache
+.vite/
+.opencode/
+dist/
+build/
+*.zip
+
+# Embedded repos (use submodules if needed)
+antigravity-awesome-skills/
+awesome-design-md/
+
+# IDE
+.vscode/
+.idea/

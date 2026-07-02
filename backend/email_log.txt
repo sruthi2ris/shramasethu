@@ -1,0 +1,22 @@
+[EMAIL MOCK] To: newuser@example.com | Subject: Your Verification Code
+
+    <html><body style="font-family: Arial, sans-serif; padding: 24px;">
+        <h2 style="color: #2563eb;">Workforce Platform</h2>
+        <p>Your verification code is:</p>
+        <h1 style="font-size: 36px; letter-spacing: 8px; color: #1e293b;">934267</h1>
+        <p>This code expires in 10 minutes.</p>
+        <hr style="margin-top: 24px;" />
+        <p style="color: #64748b; font-size: 12px;">If you didn't request this, please ignore this email.</p>
+    </body></html>
+    
+[EMAIL MOCK] To: testuser@test.com | Subject: Your Verification Code
+
+    <html><body style="font-family: Arial, sans-serif; padding: 24px;">
+        <h2 style="color: #2563eb;">Workforce Platform</h2>
+        <p>Your verification code is:</p>
+        <h1 style="font-size: 36px; letter-spacing: 8px; color: #1e293b;">991572</h1>
+        <p>This code expires in 10 minutes.</p>
+        <hr style="margin-top: 24px;" />
+        <p style="color: #64748b; font-size: 12px;">If you didn't request this, please ignore this email.</p>
+    </body></html>
+    
